@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Python 选择题训练 Banner">
+  <defs>
+    <linearGradient id="bg-pyq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B111E"/>
+      <stop offset="55%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#162238"/>
+    </linearGradient>
+    <radialGradient id="glow-pyblue" cx="78%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#3776AB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3776AB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-pygold" cx="86%" cy="72%" r="32%">
+      <stop offset="0%" stop-color="#FFD43B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFD43B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="360" rx="20" fill="url(#bg-pyq)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glow-pyblue)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glow-pygold)"/>
+  <rect x="1.5" y="1.5" width="1277" height="357" rx="19" fill="none" stroke="#24324A" stroke-width="2"/>
+
+  <!-- Left Title Lockup -->
+  <g transform="translate(72, 58)">
+    <rect x="0" y="0" width="286" height="28" rx="14" fill="#18243A" stroke="#3776AB" stroke-opacity="0.6"/>
+    <circle cx="16" cy="14" r="4.5" fill="#FFD43B"/>
+    <text x="30" y="19" fill="#93C5FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">V7.0.5 · iOS STANDALONE PWA</text>
+
+    <text x="0" y="92" fill="#F8FAFC" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="54" font-weight="800" letter-spacing="-0.5">Python 选择题训练</text>
+    <text x="2" y="135" fill="#CBD5E1" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="20.5" font-weight="500">面向 iPhone 主屏幕独立应用与 PC 的 186 题交互式题库</text>
+
+    <g transform="translate(0, 174)">
+      <rect x="0" y="0" width="150" height="34" rx="8" fill="#16243A" stroke="#3776AB" stroke-opacity="0.65"/>
+      <text x="75" y="22" text-anchor="middle" fill="#93C5FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700">186 QUESTIONS</text>
+
+      <rect x="162" y="0" width="146" height="34" rx="8" fill="#232018" stroke="#FFD43B" stroke-opacity="0.55"/>
+      <text x="235" y="22" text-anchor="middle" fill="#FDE047" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">原课件逐题解析</text>
+
+      <rect x="320" y="0" width="166" height="34" rx="8" fill="#16243A" stroke="#475569"/>
+      <text x="403" y="22" text-anchor="middle" fill="#E2E8F0" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">错题本与下拉更新</text>
+    </g>
+  </g>
+
+  <!-- Right Minimalist iPhone Frame + Safe-Area Dock Mockup -->
+  <g transform="translate(888, 32)">
+    <!-- iPhone Shell -->
+    <rect x="0" y="0" width="256" height="296" rx="34" fill="#0B1220" stroke="#334155" stroke-width="2.5"/>
+    <!-- Screen Viewport -->
+    <rect x="10" y="10" width="236" height="276" rx="26" fill="#F3F5F8"/>
+    <!-- Dynamic Island -->
+    <rect x="92" y="18" width="72" height="16" rx="8" fill="#101827"/>
+
+    <!-- App Header inside Phone -->
+    <text x="24" y="58" fill="#101827" font-family="'Microsoft YaHei UI', sans-serif" font-size="15" font-weight="800">Python 题库训练</text>
+    <rect x="176" y="43" width="56" height="20" rx="10" fill="#101827"/>
+    <text x="204" y="57" text-anchor="middle" fill="#FFD43B" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">V7.0.5</text>
+
+    <!-- Quiz Code Snippet Card -->
+    <rect x="20" y="72" width="216" height="68" rx="12" fill="#101827"/>
+    <text x="32" y="94" fill="#93C5FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">nums = [1, 2, 3, 4]</text>
+    <text x="32" y="112" fill="#FFD43B" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">print(nums[::-2])</text>
+    <text x="32" y="129" fill="#64748B" font-family="'Microsoft YaHei UI', sans-serif" font-size="10">第 5 讲 列表 · 原课件 P18</text>
+
+    <!-- Option Pills -->
+    <rect x="20" y="148" width="216" height="26" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="32" y="165" fill="#334155" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">A. [1, 3]</text>
+    <rect x="20" y="180" width="216" height="26" rx="8" fill="#DBEAFE" stroke="#3776AB" stroke-width="1.5"/>
+    <text x="32" y="197" fill="#1E3A8A" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700">✓ B. [4, 2]  — 逆序步长为 2</text>
+
+    <!-- Safe-Area Fixed Bottom Dock -->
+    <rect x="20" y="232" width="216" height="36" rx="14" fill="#101827"/>
+    <text x="58" y="254" text-anchor="middle" fill="#FFD43B" font-family="'Microsoft YaHei UI', sans-serif" font-size="11" font-weight="700">首页</text>
+    <text x="128" y="254" text-anchor="middle" fill="#94A3B8" font-family="'Microsoft YaHei UI', sans-serif" font-size="11">练习</text>
+    <text x="198" y="254" text-anchor="middle" fill="#94A3B8" font-family="'Microsoft YaHei UI', sans-serif" font-size="11">我的</text>
+  </g>
+</svg>
