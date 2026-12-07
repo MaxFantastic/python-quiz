@@ -36,12 +36,12 @@
       });
     })();
   </script>
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#f3f5f8">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Python刷题">
-  <meta name="description" content="Python 程序设计 242 道选择题，支持章节练习、错题本、离线使用和下拉检查更新。">
-  <meta name="app-version" content="7.1.0">
+  <meta name="description" content="Python 程序设计 242 道选择题，支持顺序/随机刷题、错题本、离线使用和下拉检查更新。">
+  <meta name="app-version" content="7.2.0">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="icons/icon-192.png">
@@ -50,160 +50,308 @@
 </head>
 <body>
   <div class="app-shell" id="appShell" data-screen="homeView">
-    <div class="version-strip" aria-label="应用版本">
-      <span class="version-led"></span>
-      <span class="version-product">PYTHON QUIZ</span>
-      <strong id="appVersion">V7.1.0</strong>
-      <span class="version-state" id="globalUpdateStatus">已就绪</span>
-    </div>
-
     <header class="topbar">
       <div class="brand-mark">Py</div>
       <div class="brand-copy">
-        <div class="brand-title">Python 选择题训练</div>
-        <div class="brand-subtitle">PYTHON PROGRAMMING · QUIZ</div>
+        <div class="brand-title-row">
+          <span class="brand-title">Python 刷题</span>
+          <span class="version-pill" aria-label="应用版本">
+            <span class="version-led"></span>
+            <strong id="appVersion">V7.2.0</strong>
+            <span class="version-state" id="globalUpdateStatus">已就绪</span>
+          </span>
+        </div>
       </div>
-      <button class="icon-button" id="updateBtn" type="button" aria-label="检查更新" title="检查更新">↻</button>
-      <button class="icon-button" id="helpBtn" type="button" aria-label="使用帮助" title="使用帮助">?</button>
+      <div class="topbar-actions">
+        <button class="icon-button" id="updateBtn" type="button" aria-label="检查更新" title="检查更新">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+        <button class="icon-button" id="helpBtn" type="button" aria-label="使用帮助" title="使用帮助">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2-2.3 3.4"/>
+            <circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <div class="pull-indicator" id="pullIndicator" aria-live="polite">↓ 下拉检查更新</div>
 
-    <main id="homeView" class="view active" aria-label="首页">
+    <main id="homeView" class="view home-view active" aria-label="首页">
       <section class="home-hero">
-        <div class="hero-copy">
-          <div class="eyebrow">YOUR DAILY PRACTICE</div>
-          <h1>把知识点，练成条件反射。</h1>
-          <p><span id="heroSummary">课堂习题 + 课件精选</span> · 随时巩固 Python</p>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="eyebrow">PYTHON PROGRAMMING</div>
+            <h1>Python 题库训练</h1>
+            <p id="heroSummary">课堂习题 126 道 · 课件精选 116 道</p>
+          </div>
+          <div class="hero-count">
+            <strong id="heroCount">242</strong>
+            <span>总题量</span>
+          </div>
         </div>
-        <div class="hero-count"><strong id="heroCount">242</strong><span>QUESTIONS</span></div>
-      </section>
-
-      <section class="stats-grid" aria-label="学习统计">
-        <div class="stat-card"><span>累计答题</span><strong id="statAnswered">0</strong></div>
-        <div class="stat-card"><span>累计正确</span><strong id="statCorrect">0</strong></div>
-        <div class="stat-card"><span>当前正确率</span><strong id="statAccuracy">—</strong></div>
-      </section>
-
-      <section class="home-actions" aria-label="开始练习">
-        <button class="mode-card primary-mode" id="allBtn" type="button">
-          <span class="mode-icon">✦</span><span class="mode-title">全部题目</span>
-          <span class="mode-desc" id="allModeCount">242 道随机练习</span><span class="mode-arrow">↗</span>
-        </button>
-        <button class="mode-card" id="wrongBtn" type="button">
-          <span class="mode-icon wrong-icon">↻</span><span class="mode-title">错题复习</span>
-          <span class="mode-desc"><b id="wrongCount">0</b> 道待巩固</span><span class="mode-arrow">↗</span>
-        </button>
+        <div class="hero-progress-wrap">
+          <div class="hero-progress-meta">
+            <span>全库覆盖进度</span>
+            <strong id="heroProgressText">已练 0 / 242 题</strong>
+          </div>
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="heroProgressBar"></div>
+          </div>
+        </div>
       </section>
 
       <section class="resume-card hidden" id="resumeCard">
         <div class="resume-icon">▶</div>
-        <div class="resume-copy"><strong>继续上次练习</strong><span id="resumeMeta">上次练习进度已保存</span></div>
-        <button id="resumeBtn" class="resume-button" type="button">继续 →</button>
+        <div class="resume-copy">
+          <strong>继续上次练习</strong>
+          <span id="resumeMeta">上次练习进度已保存</span>
+        </div>
+        <button id="resumeBtn" class="resume-button" type="button">继续</button>
       </section>
 
-      <div class="home-footnote"><span class="online-dot"></span> 支持离线练习 · 学习记录保存在本机</div>
+      <section class="home-actions" aria-label="快速开始">
+        <button class="mode-card primary-mode" id="allBtn" type="button">
+          <span class="mode-head">
+            <span class="mode-icon">✦</span>
+            <span class="mode-arrow">→</span>
+          </span>
+          <span class="mode-title">随机刷题</span>
+          <span class="mode-desc" id="allModeCount">242 道全库随机</span>
+        </button>
+        <button class="mode-card wrong-mode" id="wrongBtn" type="button">
+          <span class="mode-head">
+            <span class="mode-icon wrong-icon">↺</span>
+            <span class="mode-arrow">→</span>
+          </span>
+          <span class="mode-title">错题复习</span>
+          <span class="mode-desc"><b id="wrongCount">0</b> 道待巩固</span>
+        </button>
+        <button class="mode-card" id="goChaptersBtn" type="button">
+          <span class="mode-head">
+            <span class="mode-icon chapter-icon">▤</span>
+            <span class="mode-arrow">→</span>
+          </span>
+          <span class="mode-title">课堂习题</span>
+          <span class="mode-desc" id="homeExerciseMeta">13 章 · 126 题</span>
+        </button>
+        <button class="mode-card" id="goLecturesBtn" type="button">
+          <span class="mode-head">
+            <span class="mode-icon lecture-icon">▧</span>
+            <span class="mode-arrow">→</span>
+          </span>
+          <span class="mode-title">课件专项</span>
+          <span class="mode-desc" id="homeLectureMeta">6 讲 · 116 题</span>
+        </button>
+      </section>
+
+      <section class="stats-grid" aria-label="学习统计">
+        <div class="stat-card"><span>累计答题</span><strong id="statAnswered">0</strong></div>
+        <div class="stat-card"><span>累计答对</span><strong id="statCorrect">0</strong></div>
+        <div class="stat-card"><span>正确率</span><strong id="statAccuracy">—</strong></div>
+      </section>
+
+      <div class="home-footnote"><span class="online-dot"></span> 支持离线使用 · 记录保存在本机</div>
     </main>
 
     <main id="chaptersView" class="view list-view" aria-label="习题章节">
       <div class="page-heading">
-        <div><div class="section-kicker">EXERCISES</div><h1>课堂习题</h1></div>
-        <span class="page-count" id="exerciseCount">13 个章节</span>
+        <div>
+          <div class="section-kicker">EXERCISES</div>
+          <div class="heading-title-row">
+            <h1>课堂习题</h1>
+            <span class="page-count" id="exerciseCount">13 个章节</span>
+          </div>
+        </div>
+        <div class="order-toggle" role="group" aria-label="出题顺序">
+          <button class="order-btn active" type="button" data-order="seq">顺序</button>
+          <button class="order-btn" type="button" data-order="rand">随机</button>
+        </div>
       </div>
       <div id="chapterList" class="chapter-list"></div>
     </main>
 
     <main id="lecturesView" class="view list-view" aria-label="课件专项">
       <div class="page-heading">
-        <div><div class="section-kicker">COURSE SLIDES</div><h1>课件专项</h1></div>
-        <span class="page-count" id="lectureCount">6 个章节</span>
+        <div>
+          <div class="section-kicker">COURSE SLIDES</div>
+          <div class="heading-title-row">
+            <h1>课件专项</h1>
+            <span class="page-count" id="lectureCount">6 个章节</span>
+          </div>
+        </div>
+        <div class="order-toggle" role="group" aria-label="出题顺序">
+          <button class="order-btn active" type="button" data-order="seq">顺序</button>
+          <button class="order-btn" type="button" data-order="rand">随机</button>
+        </div>
       </div>
       <div id="lectureList" class="chapter-list"></div>
-      <p class="list-footnote">新题附简短解析与课件出处</p>
     </main>
 
     <main id="profileView" class="view profile-view" aria-label="我的学习">
       <div class="page-heading compact-heading">
-        <div><div class="section-kicker">MY LEARNING</div><h1>学习记录</h1></div>
-        <span class="page-count">仅保存在本机</span>
+        <div>
+          <div class="section-kicker">MY LEARNING</div>
+          <div class="heading-title-row">
+            <h1>学习记录</h1>
+            <span class="page-count" id="profileCoverage">题库覆盖 0/242</span>
+          </div>
+        </div>
       </div>
+
       <section class="profile-stats">
         <div><strong id="profileAnswered">0</strong><span>累计答题</span></div>
         <div><strong id="profileAccuracy">—</strong><span>正确率</span></div>
         <div><strong id="profileWrong">0</strong><span>待复习错题</span></div>
       </section>
-      <section class="backup-panel" aria-label="学习记录备份与更新">
-        <div class="backup-head">
-          <div><div class="section-kicker">YOUR DATA</div><strong>学习记录安全管理</strong></div>
-          <span class="version-tag">V7.1.0</span>
+
+      <section class="profile-card" aria-label="题库与版本">
+        <div class="profile-card-head">
+          <div>
+            <div class="section-kicker">VERSION &amp; SYNC</div>
+            <strong>题库版本更新</strong>
+          </div>
+          <span class="version-tag">V7.2.0</span>
         </div>
-        <p>更新题库不会主动清空错题本和答题统计。建议在更新前备份，备份文件可用于恢复学习记录。</p>
+        <p class="profile-card-desc">更新题库不会清空你的错题本和累计统计；也可以在任意页面顶部下拉检查更新。</p>
+        <button id="githubUpdateBtn" class="primary-action-btn" type="button">检查并更新题库</button>
+        <div id="updateStatus" role="status" aria-live="polite">联网后自动检查版本；也可点击手动更新。</div>
+      </section>
+
+      <section class="profile-card" aria-label="学习记录备份">
+        <div class="profile-card-head">
+          <div>
+            <div class="section-kicker">LOCAL BACKUP</div>
+            <strong>学习记录备份与恢复</strong>
+          </div>
+          <span class="storage-badge">仅存本机</span>
+        </div>
+        <p class="profile-card-desc">建议定期导出 JSON 备份，避免清理 Safari 网站数据时丢失记录。</p>
         <div class="backup-actions">
-          <button id="exportBtn" type="button">↥ 备份记录</button>
-          <button id="importBtn" type="button">↧ 恢复记录</button>
+          <button id="exportBtn" class="secondary-action-btn" type="button">↥ 导出备份</button>
+          <button id="importBtn" class="secondary-action-btn" type="button">↧ 恢复备份</button>
         </div>
         <input id="importFile" type="file" accept=".json,application/json" class="hidden" aria-label="选择学习记录备份文件">
-        <div class="github-update-row">
-          <button id="githubUpdateBtn" type="button">☁ 检查并更新题库</button>
-          <span id="updateStatus" role="status" aria-live="polite">联网后自动检查版本；也可点击手动更新。</span>
-        </div>
       </section>
-      <div class="profile-note"><span class="online-dot"></span> 下拉任意页面也可以检查更新</div>
     </main>
 
     <main id="quizView" class="view quiz-view" aria-label="答题界面">
       <div class="quiz-nav">
-        <button class="back-button" id="backHome" type="button">‹ <span>返回题库</span></button>
+        <button class="back-button" id="backHome" type="button">‹ <span>返回</span></button>
         <span class="quiz-mode-label" id="quizModeLabel">全部题目</span>
+        <span class="quiz-progress-counter" id="progressText">1 / 242</span>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-meta"><span id="progressText">第 1 / 242 题</span><span id="progressPercent">0%</span></div>
-        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
       </div>
+
       <section class="question-card">
-        <div class="question-meta"><span class="chapter-pill" id="questionChapter">习题 1</span><span class="question-number" id="questionNumber">QUESTION 01</span></div>
-        <div class="question-text" id="questionText"></div>
-        <div class="options-list" id="optionsList"></div>
-        <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+        <div class="question-scroll" id="questionScroll">
+          <div class="question-meta">
+            <span class="chapter-pill" id="questionChapter">习题 1</span>
+            <span class="question-number" id="questionNumber">QUESTION 01</span>
+          </div>
+          <div class="question-content" id="questionContent"></div>
+          <div class="options-list" id="optionsList"></div>
+          <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+        </div>
       </section>
+
       <div class="quiz-actions">
-        <button class="text-action" id="quitBtn" type="button">退出练习</button>
-        <button class="next-button" id="nextBtn" type="button" disabled>确认答案</button>
+        <button class="nav-secondary-btn" id="prevBtn" type="button" disabled>← 上一题</button>
+        <button class="next-button" id="nextBtn" type="button" disabled>下一题 →</button>
       </div>
+      <div class="kbd-hint">快捷键：A–D / 1–4 选题 · Enter 下一题 · ← 上一题 · Esc 返回</div>
     </main>
 
     <main id="resultView" class="view result-view" aria-label="练习结果">
-      <div class="result-top"><button class="back-button" id="resultHome" type="button">‹ <span>返回题库</span></button><span class="quiz-mode-label">PRACTICE REPORT</span></div>
+      <div class="result-top">
+        <button class="back-button" id="resultHome" type="button">‹ <span>返回</span></button>
+        <span class="quiz-mode-label">PRACTICE REPORT</span>
+      </div>
       <section class="result-card">
         <div class="result-icon" id="resultIcon">✓</div>
         <div class="section-kicker">PRACTICE COMPLETED</div>
         <h1 id="resultTitle">练习完成</h1>
         <p id="resultSubtitle">每一次练习，都是一次进步。</p>
         <div class="score-ring" id="scoreRing"><div><strong id="resultAccuracy">0%</strong><span>正确率</span></div></div>
-        <div class="result-stats"><div><strong id="resultCorrect">0</strong><span>答对</span></div><div><strong id="resultWrong">0</strong><span>答错</span></div><div><strong id="resultUnscored">0</strong><span>争议题</span></div></div>
+        <div class="result-stats">
+          <div><strong id="resultCorrect">0</strong><span>答对</span></div>
+          <div><strong id="resultWrong">0</strong><span>答错</span></div>
+          <div><strong id="resultUnscored">0</strong><span>争议题</span></div>
+        </div>
       </section>
-      <section class="result-actions"><button id="reviewWrongBtn" class="result-secondary" type="button">复习本次错题</button><button id="againBtn" class="result-primary" type="button">再练一次</button></section>
+      <section class="result-actions">
+        <button id="reviewWrongBtn" class="result-secondary" type="button">复习本次错题</button>
+        <button id="againBtn" class="result-primary" type="button">再练一次</button>
+      </section>
       <div id="resultNotes" class="result-notes"></div>
     </main>
 
     <nav class="bottom-tabs" id="bottomTabs" aria-label="主导航">
-      <button class="tab-button active" type="button" data-view="homeView"><span class="tab-icon">⌂</span><span>首页</span></button>
-      <button class="tab-button" type="button" data-view="chaptersView"><span class="tab-icon">▤</span><span>习题</span></button>
-      <button class="tab-button" type="button" data-view="lecturesView"><span class="tab-icon">▧</span><span>课件</span></button>
-      <button class="tab-button" type="button" data-view="profileView"><span class="tab-icon">◉</span><span>我的</span></button>
+      <button class="tab-button active" type="button" data-view="homeView">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20h5v-6h4v6h5V9.5"/>
+          </svg>
+        </span>
+        <span>首页</span>
+      </button>
+      <button class="tab-button" type="button" data-view="chaptersView">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <line x1="9" y1="8" x2="16" y2="8"/>
+            <line x1="9" y1="12" x2="14" y2="12"/>
+          </svg>
+        </span>
+        <span>习题</span>
+      </button>
+      <button class="tab-button" type="button" data-view="lecturesView">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <line x1="8" y1="20" x2="16" y2="20"/>
+            <line x1="12" y1="16" x2="12" y2="20"/>
+          </svg>
+        </span>
+        <span>课件</span>
+      </button>
+      <button class="tab-button" type="button" data-view="profileView">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>
+          </svg>
+        </span>
+        <span>我的</span>
+      </button>
     </nav>
 
     <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <div class="modal-backdrop" id="modalBackdrop"></div>
       <div class="modal-sheet">
         <div class="sheet-handle"></div>
-        <div class="modal-heading"><div><div class="section-kicker">QUICK GUIDE</div><h2 id="helpTitle">使用说明</h2></div><button class="close-modal" id="closeHelp" type="button">×</button></div>
-        <div class="guide-compact">
-          <p><b>下拉刷新：</b>在页面顶部向下拖动，松开后自动检查 GitHub 最新版本。</p>
-          <p><b>版本号：</b>始终显示在页面最上方。更新后会自动刷新应用。</p>
-          <p><b>学习记录：</b>错题、答题统计和进度保存在本机；更新不会清空这些数据。</p>
+        <div class="modal-heading">
+          <div>
+            <div class="section-kicker">QUICK GUIDE</div>
+            <h2 id="helpTitle">使用说明</h2>
+          </div>
+          <button class="close-modal" id="closeHelp" type="button" aria-label="关闭">×</button>
         </div>
-        <div class="privacy-note">建议定期在「我的」页面备份学习记录。</div>
+        <div class="guide-compact">
+          <p><b>顺序 / 随机：</b>在「习题」和「课件」页顶部可切换按题号顺序练习或随机打乱练习。</p>
+          <p><b>答题操作：</b>答完可点击「上一题」回看解析，左上角「返回」会自动保存进度并回到来源页面。</p>
+          <p><b>下拉更新与备份：</b>页面顶部下拉可检查 GitHub 新题库；错题本与统计保存在本机，建议定期在「我的」页备份。</p>
+        </div>
+        <div class="privacy-note">PC 端支持快捷键：A–D 或 1–4 选题，Enter 下一题，← 上一题，Esc 返回。</div>
       </div>
     </div>
   </div>

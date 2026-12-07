@@ -11,7 +11,7 @@
   <a href="https://maxfantastic.github.io/python-quiz/">
     <img src="https://img.shields.io/badge/立即在线刷题-GitHub%20Pages-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="在线刷题" />
   </a>
-  <img src="https://img.shields.io/badge/Version-v7.1.0-101827?style=for-the-badge" alt="Version v7.1.0" />
+  <img src="https://img.shields.io/badge/Version-v7.2.0-101827?style=for-the-badge" alt="Version v7.2.0" />
   <img src="https://img.shields.io/badge/Questions-242%20Items-ffd43b?style=for-the-badge" alt="242 Questions" />
   <img src="https://img.shields.io/badge/iOS%20PWA-Safe--Area%20Tuned-0f172a?style=for-the-badge&logo=apple&logoColor=white" alt="iOS PWA Tuned" />
 </p>
@@ -50,7 +50,7 @@
 
 - **原汁原味的移动端单页体验**：针对 iPhone Safari 与独立主屏幕 PWA 深度调优（`viewport-fit=cover`、视口内固定底部 Dock 导航、安全区域背景补色与纵向 `space-between` 分布），兼顾单手操作与视觉平衡。
 - **不丢失记录的无感升级**：持续沿用 `pythonQuizIphone.v1` 本地 `localStorage` 存储键，版本与题库扩容后自动保留历史错题本与累计统计。
-- **下拉检查更新与离线可用**：集成 `sw.js` 离线缓存与版本感知（当前 `V7.1.0` / build `2026-12-08.1`），支持界面下拉刷新与手动检测题库更新。
+- **下拉检查更新与离线可用**：集成 `sw.js` 离线缓存与版本感知（当前 `V7.2.0` / build `2026-12-08.2`），支持界面下拉刷新与手动检测题库更新。
 - **逐题解析与原课件页码**：116 道课件精选新题均提供清晰答案解析与对应课件页码定位，方便考前快速溯源复习。
 
 ---
@@ -78,7 +78,7 @@ python -m http.server 8000
 随后访问 `http://127.0.0.1:8000/`。
 
 <details>
-<summary>点击展开：V2 至 V7.1.0 移动端适配与版本演进记录</summary>
+<summary>点击展开：V2 至 V7.2.0 移动端适配与版本演进记录</summary>
 
 项目经历了针对 iPhone 独立 App 视口与安全区的连续精细打磨，仓库内完整保留了各阶段技术变更说明：
 

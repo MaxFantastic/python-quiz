@@ -1,5 +1,5 @@
 // Python Quiz V7 service worker. Cache updates never touch localStorage.
-const VERSION = 'v7.1.0-20261208-exercises-7-13';
+const VERSION = 'v7.2.0-20261208-ui-overhaul';
 const CACHE = 'python-quiz-iphone-' + VERSION;
 const BASE = new URL(self.registration.scope);
 const CORE = ['index.html','app.js','styles.css','questions.json','version.json','manifest.webmanifest'];

@@ -1,5 +1,5 @@
-const APP_VERSION = '7.1.0';
-const BUILD_ID = '2026-12-08.1';
+const APP_VERSION = '7.2.0';
+const BUILD_ID = '2026-12-08.2';
 const DATA_URL = './questions.json';
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/MaxFantastic/python-quiz/main';
 const STORAGE_KEY = 'pythonQuizIphone.v1'; // 永远保持不变：继承旧版本地学习记录
@@ -7,9 +7,9 @@ const $ = id => document.getElementById(id);
 const viewIds = ['homeView','chaptersView','lecturesView','profileView','quizView','resultView'];
 const tabViewIds = ['homeView','chaptersView','lecturesView','profileView'];
 const letters = ['A','B','C','D'];
-let data, questions=[], chapters={}, state, session=null, updateBusy=false, lastUpdateCheck=0;
+let data, questions=[], chapters={}, state, session=null, updateBusy=false, lastUpdateCheck=0, currentTabView='homeView';
 
-function defaultState(){return {stats:{},wrong:[],session:null,lastResult:null};}
+function defaultState(){return {stats:{},wrong:[],session:null,lastResult:null,orderMode:'seq'};}
 function loadState(){try{return {...defaultState(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')};}catch{return defaultState();}}
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
@@ -18,12 +18,16 @@ function eligible(q){return q.answer!==null && q.answer!==undefined;}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setVersionUI(){ $('appVersion').textContent='V'+APP_VERSION; }
 function showView(id){
+  if(tabViewIds.includes(id))currentTabView=id;
   viewIds.forEach(v=>$(v).classList.toggle('active',v===id));
   $('appShell').dataset.screen=id;
   document.documentElement.dataset.screen=id;
   $('bottomTabs').classList.toggle('hidden',!tabViewIds.includes(id));
   document.querySelectorAll('.tab-button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
   if(id==='profileView')renderProfile();
+}
+function practicedUniqueCount(){
+  return questions.filter(q=>state.stats[q.id]?.attempts>0).length;
 }
 function statsSummary(){
   const attempted=Object.values(state.stats||{}).filter(x=>x&&x.attempts>0);
@@ -33,56 +37,101 @@ function statsSummary(){
 }
 function renderHome(){
   const s=statsSummary();
+  const practiced=practicedUniqueCount();
+  const totalCount=questions.length;
+  const coveragePct=totalCount?Math.round(practiced/totalCount*100):0;
   $('statAnswered').textContent=s.total;$('statCorrect').textContent=s.correct;$('statAccuracy').textContent=s.accuracy===null?'—':s.accuracy+'%';
   $('wrongCount').textContent=state.wrong.filter(id=>!!getQ(id)).length;
   const slideCount=questions.filter(q=>q.chapter>=100||!!q.source).length;
-  const sourceCount=questions.length-slideCount;
-  $('heroCount').textContent=questions.length;
-  $('heroSummary').textContent=`课堂习题 ${sourceCount} 道 + 课件精选 ${slideCount} 道`;
-  $('allModeCount').textContent=`${questions.length} 道题随机练习`;
+  const sourceCount=totalCount-slideCount;
+  $('heroCount').textContent=totalCount;
+  $('heroSummary').textContent=`课堂习题 ${sourceCount} 道 · 课件精选 ${slideCount} 道`;
+  $('heroProgressText').textContent=`已练 ${practiced} / ${totalCount} 题`;
+  $('heroProgressBar').style.width=coveragePct+'%';
+  $('allModeCount').textContent=`${totalCount} 道全库随机`;
   renderChapterLists();
   const hasResume=!!(state.session && state.session.ids?.length && state.session.index<state.session.ids.length);
   $('resumeCard').classList.toggle('hidden',!hasResume);
-  if(hasResume)$('resumeMeta').textContent=`${state.session.title} · 已完成 ${state.session.index}/${state.session.ids.length} 题`;
+  if(hasResume){
+    const answeredCount=Object.keys(state.session.answers||{}).length;
+    $('resumeMeta').textContent=`${state.session.title} · 已完成 ${answeredCount}/${state.session.ids.length} 题`;
+  }
 }
 function renderChapterLists(){
   $('chapterList').innerHTML='';$('lectureList').innerHTML='';
-  let exerciseN=0,lectureN=0;
+  let exerciseN=0,lectureN=0,exerciseQ=0,lectureQ=0;
   Object.entries(chapters).forEach(([num,name])=>{
     const n=Number(num),isLecture=n>=100,lectureNo=n-100,qs=questions.filter(q=>q.chapter===n);
     if(!qs.length)return;
     const done=qs.filter(q=>state.stats[q.id]?.attempts).length;
-    const label=isLecture?`课件第 ${lectureNo} 讲`:`习题 ${num}`;
-    const b=document.createElement('button');b.className='chapter-item';b.type='button';
-    b.innerHTML=`<span class="chapter-index">${isLecture?'P'+lectureNo:String(num).padStart(2,'0')}</span><span class="chapter-copy"><span class="chapter-name">${escapeHTML(name)}</span><span class="chapter-sub">${label} · 已练 ${done}/${qs.length}</span></span><span class="chapter-count">${qs.length} 题</span><span class="chapter-arrow">›</span>`;
-    b.addEventListener('click',()=>startSession(qs.map(q=>q.id),isLecture?name:`习题 ${num} · ${name}`));
+    const pct=Math.round(done/qs.length*100);
+    const b=document.createElement('button');b.className='chapter-item'+(done===qs.length?' is-complete':'');b.type='button';
+    b.innerHTML=`<span class="chapter-index">${isLecture?'P'+lectureNo:String(num).padStart(2,'0')}</span><span class="chapter-copy"><span class="chapter-top-line"><span class="chapter-name">${escapeHTML(name)}</span><span class="chapter-count">${qs.length} 题</span></span><span class="chapter-progress-row"><span class="chapter-bar-track"><span class="chapter-bar-fill" style="width:${pct}%"></span></span><span class="chapter-sub">${done}/${qs.length}</span></span></span><span class="chapter-arrow">›</span>`;
+    b.addEventListener('click',()=>startSession(qs.map(q=>q.id),isLecture?name:`习题 ${num} · ${name}`,{shuffleOrder:state.orderMode==='rand',fromView:isLecture?'lecturesView':'chaptersView'}));
     $(isLecture?'lectureList':'chapterList').appendChild(b);
-    if(isLecture)lectureN++;else exerciseN++;
+    if(isLecture){lectureN++;lectureQ+=qs.length;}else{exerciseN++;exerciseQ+=qs.length;}
   });
   $('exerciseCount').textContent=`${exerciseN} 个章节`;$('lectureCount').textContent=`${lectureN} 个章节`;
+  if($('homeExerciseMeta'))$('homeExerciseMeta').textContent=`${exerciseN} 章 · ${exerciseQ} 题`;
+  if($('homeLectureMeta'))$('homeLectureMeta').textContent=`${lectureN} 讲 · ${lectureQ} 题`;
 }
 function renderProfile(){
   const s=statsSummary();
+  const practiced=practicedUniqueCount();
   $('profileAnswered').textContent=s.total;$('profileAccuracy').textContent=s.accuracy===null?'—':s.accuracy+'%';
   $('profileWrong').textContent=state.wrong.filter(id=>!!getQ(id)).length;
+  if($('profileCoverage'))$('profileCoverage').textContent=`题库覆盖 ${practiced}/${questions.length}`;
 }
-function startSession(ids,title){
+function startSession(ids,title,{shuffleOrder=true,fromView=currentTabView}={}){
   if(!ids.length){alert('当前没有可练习的题目。');return;}
-  session={ids:shuffle(ids),index:0,answers:{},title,wrongIds:[],correct:0,wrong:0,unscored:0};
+  session={ids:shuffleOrder?shuffle(ids):[...ids],index:0,answers:{},title,wrongIds:[],correct:0,wrong:0,unscored:0,fromView};
   state.session=session;saveState();renderQuestion();showView('quizView');
 }
 function resumeSession(){if(!state.session)return;session=state.session;renderQuestion();showView('quizView');}
 function currentQ(){return getQ(session.ids[session.index]);}
+function renderQuestionContent(text){
+  const container=$('questionContent');
+  container.innerHTML='';
+  const blocks=String(text).split(/\n{2,}/);
+  blocks.forEach((raw,idx)=>{
+    const block=raw.trimEnd();
+    if(!block)return;
+    const isItemList=idx>0 && /^①/.test(block.trimStart());
+    const isTailPrompt=idx===blocks.length-1 && idx>0 && /^[\u4e00-\u9fa5]/.test(block.trimStart()) && !block.includes('\n');
+    if(idx===0 || isTailPrompt){
+      const p=document.createElement('p');
+      p.className='question-stem';
+      if(isTailPrompt)p.style.marginTop='10px';
+      p.textContent=block;
+      container.appendChild(p);
+    }else if(isItemList){
+      const div=document.createElement('div');
+      div.className='question-items';
+      div.textContent=block;
+      container.appendChild(div);
+    }else{
+      const pre=document.createElement('pre');
+      pre.className='question-code';
+      const code=document.createElement('code');
+      code.textContent=block;
+      pre.appendChild(code);
+      container.appendChild(pre);
+    }
+  });
+}
 function renderQuestion(){
   const q=currentQ();if(!q){finishSession();return;}
   const n=session.index+1,total=session.ids.length,pct=Math.round((n-1)/total*100);
-  $('progressText').textContent=`第 ${n} / ${total} 题`;$('progressPercent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+  $('progressText').textContent=`${n} / ${total}`;$('progressBar').style.width=pct+'%';
   $('quizModeLabel').textContent=session.title;$('questionChapter').textContent=q.source?`课件 · 第${q.chapter>=100?q.chapter-100:q.chapter-7}讲`:`习题 ${q.chapter}`;
-  $('questionNumber').textContent=`QUESTION ${String(n).padStart(2,'0')}`;$('questionText').textContent=q.text;
+  $('questionNumber').textContent=`QUESTION ${String(n).padStart(2,'0')}`;
+  renderQuestionContent(q.text);
   const list=$('optionsList');list.innerHTML='';$('feedback').className='feedback hidden';$('feedback').textContent='';
-  letters.forEach(letter=>{if(!(letter in q.options))return;const b=document.createElement('button');b.className='option-button';b.type='button';b.innerHTML=`<span class="option-letter">${letter}</span><span class="option-content">${escapeHTML(q.options[letter])}</span>`;b.addEventListener('click',()=>chooseAnswer(letter));list.appendChild(b);});
+  letters.forEach(letter=>{if(!(letter in q.options))return;const val=String(q.options[letter]);const b=document.createElement('button');b.className='option-button'+(val.includes('\n')?' option-multiline':'');b.type='button';b.innerHTML=`<span class="option-letter">${letter}</span><span class="option-content">${escapeHTML(val)}</span>`;b.addEventListener('click',()=>chooseAnswer(letter));list.appendChild(b);});
   const prev=session.answers[q.id];if(prev)showFeedback(prev.choice,true);
-  $('nextBtn').disabled=!prev;$('nextBtn').textContent=n===total?'查看结果':'下一题';
+  if($('prevBtn'))$('prevBtn').disabled=session.index===0;
+  $('nextBtn').disabled=!prev;$('nextBtn').textContent=n===total?'查看结果':'下一题 →';
+  if($('questionScroll'))$('questionScroll').scrollTop=0;
 }
 function chooseAnswer(letter){
   const q=currentQ();if(session.answers[q.id])return;
@@ -90,7 +139,7 @@ function chooseAnswer(letter){
   session.answers[q.id]={choice:letter,correct,scored:isScored};
   if(!isScored)session.unscored++;else if(correct)session.correct++;else{session.wrong++;session.wrongIds.push(q.id);if(!state.wrong.includes(q.id))state.wrong.push(q.id);}
   if(isScored){const stat=state.stats[q.id]||{attempts:0,correct:0};stat.attempts++;if(correct){stat.correct++;state.wrong=state.wrong.filter(id=>id!==q.id);}state.stats[q.id]=stat;}
-  state.session=session;saveState();showFeedback(letter,false);$('nextBtn').disabled=false;$('nextBtn').textContent=session.index===session.ids.length-1?'查看结果':'下一题';
+  state.session=session;saveState();showFeedback(letter,false);$('nextBtn').disabled=false;$('nextBtn').textContent=session.index===session.ids.length-1?'查看结果':'下一题 →';
 }
 function showFeedback(choice,restoring){
   const q=currentQ(),scored=eligible(q),buttons=[...$('optionsList').querySelectorAll('.option-button')];
@@ -101,11 +150,13 @@ function showFeedback(choice,restoring){
   else if(choice===q.answer)f.innerHTML=`<strong>回答正确 ✓</strong>${q.note?escapeHTML(q.note):'很好，继续保持。'}${origin}`;
   else f.innerHTML=`<strong>回答错误 · 正确答案：${q.answer}</strong>${q.note?escapeHTML(q.note):'记下这个知识点，稍后可以在错题本中复习。'}${origin}`;
   if(restoring)$('nextBtn').disabled=false;
+  else requestAnimationFrame(()=>f.scrollIntoView({behavior:'smooth',block:'nearest'}));
 }
-function nextQuestion(){if(!session.answers[currentQ().id])return;session.index++;state.session=session;saveState();if(session.index>=session.ids.length)finishSession();else renderQuestion();}
+function prevQuestion(){if(!session||session.index<=0)return;session.index--;state.session=session;saveState();renderQuestion();}
+function nextQuestion(){if(!session||!session.answers[currentQ().id])return;session.index++;state.session=session;saveState();if(session.index>=session.ids.length)finishSession();else renderQuestion();}
 function finishSession(){
   const scored=session.correct+session.wrong,accuracy=scored?Math.round(session.correct/scored*100):0;
-  const result={title:session.title,total:session.ids.length,correct:session.correct,wrong:session.wrong,unscored:session.unscored,accuracy,wrongIds:[...new Set(session.wrongIds)]};
+  const result={title:session.title,total:session.ids.length,correct:session.correct,wrong:session.wrong,unscored:session.unscored,accuracy,wrongIds:[...new Set(session.wrongIds)],fromView:session.fromView||'homeView'};
   state.lastResult=result;state.session=null;saveState();renderResult(result);renderHome();showView('resultView');
 }
 function renderResult(r){
@@ -115,13 +166,44 @@ function renderResult(r){
   $('reviewWrongBtn').disabled=!r.wrongIds.length;$('reviewWrongBtn').style.opacity=r.wrongIds.length?1:.45;
   $('resultNotes').textContent=r.unscored?`本次有 ${r.unscored} 道题在原资料中存在答案疑点，已排除在正确率之外。`:'';
 }
-function startWrongReview(){const ids=state.wrong.filter(id=>getQ(id));startSession(ids,'错题复习');}
+function startWrongReview(){const ids=state.wrong.filter(id=>getQ(id));startSession(ids,'错题复习',{shuffleOrder:true,fromView:'homeView'});}
 function showHelp(){$('helpModal').classList.remove('hidden');}
 function hideHelp(){$('helpModal').classList.add('hidden');}
-function quitSession(){if(confirm('退出本次练习？当前进度会保留，可以稍后继续。')){state.session=session;saveState();renderHome();showView('homeView');}}
+function quitSession(){
+  const target=session?.fromView||'homeView';
+  if(session){state.session=session;saveState();}
+  renderHome();
+  showView(target);
+}
 
+function setOrderMode(mode){
+  state.orderMode=mode==='rand'?'rand':'seq';
+  saveState();
+  document.querySelectorAll('.order-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.order===state.orderMode));
+}
 function setupTabs(){
   document.querySelectorAll('.tab-button').forEach(button=>button.addEventListener('click',()=>showView(button.dataset.view)));
+  document.querySelectorAll('.order-btn').forEach(btn=>btn.addEventListener('click',()=>setOrderMode(btn.dataset.order)));
+  setOrderMode(state.orderMode||'seq');
+}
+function setupKeyboardShortcuts(){
+  document.addEventListener('keydown',event=>{
+    if($('appShell').dataset.screen!=='quizView'||!$('helpModal').classList.contains('hidden'))return;
+    if(event.metaKey||event.ctrlKey||event.altKey)return;
+    const key=event.key.toLowerCase();
+    const map={'1':'A','2':'B','3':'C','4':'D','a':'A','b':'B','c':'C','d':'D'};
+    if(key in map){
+      const letter=map[key];
+      const q=currentQ();
+      if(q && letter in q.options && !session.answers[q.id]){event.preventDefault();chooseAnswer(letter);}
+    }else if(key==='enter'||event.key==='ArrowRight'){
+      if(!$('nextBtn').disabled){event.preventDefault();nextQuestion();}
+    }else if(event.key==='ArrowLeft'){
+      if($('prevBtn')&&!$('prevBtn').disabled){event.preventDefault();prevQuestion();}
+    }else if(event.key==='Escape'){
+      event.preventDefault();quitSession();
+    }
+  });
 }
 function setupRecoveryTools(){
   $('layoutDiagnosticBtn')?.addEventListener('click',showLayoutDiagnostics);
@@ -285,7 +367,7 @@ function setupPullToRefresh(){
   const indicator=$('pullIndicator');let startY=0,delta=0,tracking=false,refreshing=false;
   document.addEventListener('touchstart',event=>{
     if(event.touches.length!==1||refreshing)return;
-    const scroller=event.target?.closest?.('.chapter-list,.options-list,.question-text,.feedback');
+    const scroller=event.target?.closest?.('.home-view,.profile-view,.chapter-list,.question-scroll');
     if(scroller&&scroller.scrollTop>0)return;
     const y=event.touches[0].clientY;
     if(y>165)return;
@@ -324,14 +406,17 @@ function init(){
   state=loadState();setVersionUI();
   fetch(DATA_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('题库加载失败');return r.json();}).then(d=>{
     data=d;questions=d.questions;chapters=d.chapters;renderHome();renderProfile();setupTabs();
-    $('allBtn').addEventListener('click',()=>startSession(questions.map(q=>q.id),'全部题目 · 随机练习'));
+    $('allBtn').addEventListener('click',()=>startSession(questions.map(q=>q.id),'全部题目 · 随机练习',{shuffleOrder:true,fromView:'homeView'}));
     $('wrongBtn').addEventListener('click',startWrongReview);$('resumeBtn').addEventListener('click',resumeSession);
-    $('nextBtn').addEventListener('click',nextQuestion);$('backHome').addEventListener('click',quitSession);$('quitBtn').addEventListener('click',quitSession);
-    $('resultHome').addEventListener('click',()=>{renderHome();showView('homeView');});
-    $('againBtn').addEventListener('click',()=>startSession(questions.map(q=>q.id),'全部题目 · 随机练习'));
-    $('reviewWrongBtn').addEventListener('click',()=>startSession(state.lastResult?.wrongIds||[],'本次错题复习'));
+    $('goChaptersBtn')?.addEventListener('click',()=>showView('chaptersView'));
+    $('goLecturesBtn')?.addEventListener('click',()=>showView('lecturesView'));
+    $('prevBtn')?.addEventListener('click',prevQuestion);
+    $('nextBtn').addEventListener('click',nextQuestion);$('backHome').addEventListener('click',quitSession);
+    $('resultHome').addEventListener('click',()=>{renderHome();showView(state.lastResult?.fromView||'homeView');});
+    $('againBtn').addEventListener('click',()=>startSession(questions.map(q=>q.id),'全部题目 · 随机练习',{shuffleOrder:true,fromView:'homeView'}));
+    $('reviewWrongBtn').addEventListener('click',()=>startSession(state.lastResult?.wrongIds||[],'本次错题复习',{shuffleOrder:true,fromView:'homeView'}));
     $('helpBtn').addEventListener('click',showHelp);$('closeHelp').addEventListener('click',hideHelp);$('modalBackdrop').addEventListener('click',hideHelp);
-    setupRecoveryTools();setupAutoUpdate();
+    setupKeyboardShortcuts();setupRecoveryTools();setupAutoUpdate();
   }).catch(error=>{document.body.innerHTML=`<div style="padding:24px;font:15px -apple-system;line-height:1.6">题库加载失败：${escapeHTML(error.message)}<br>请检查网络，或重新打开应用。</div>`;});
 }
 init();

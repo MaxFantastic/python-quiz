@@ -24,7 +24,7 @@
   <g transform="translate(72, 58)">
     <rect x="0" y="0" width="286" height="28" rx="14" fill="#18243A" stroke="#3776AB" stroke-opacity="0.6"/>
     <circle cx="16" cy="14" r="4.5" fill="#FFD43B"/>
-    <text x="30" y="19" fill="#93C5FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">V7.1.0 · iOS STANDALONE PWA</text>
+    <text x="30" y="19" fill="#93C5FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">V7.2.0 · iOS STANDALONE PWA</text>
 
     <text x="0" y="92" fill="#F8FAFC" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="54" font-weight="800" letter-spacing="-0.5">Python 选择题训练</text>
     <text x="2" y="135" fill="#CBD5E1" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="20.5" font-weight="500">面向 iPhone 主屏幕独立应用与 PC 的 242 题交互式题库</text>
@@ -53,7 +53,7 @@
     <!-- App Header inside Phone -->
     <text x="24" y="58" fill="#101827" font-family="'Microsoft YaHei UI', sans-serif" font-size="15" font-weight="800">Python 题库训练</text>
     <rect x="176" y="43" width="56" height="20" rx="10" fill="#101827"/>
-    <text x="204" y="57" text-anchor="middle" fill="#FFD43B" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">V7.1.0</text>
+    <text x="204" y="57" text-anchor="middle" fill="#FFD43B" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">V7.2.0</text>
 
     <!-- Quiz Code Snippet Card -->
     <rect x="20" y="72" width="216" height="68" rx="12" fill="#101827"/>
