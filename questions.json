@@ -6,12 +6,19 @@
     "4": "循环结构",
     "5": "字符串与正则表达式",
     "6": "列表、元组与序列",
-    "7": "第0讲 · 绪论",
-    "8": "第1讲 · 基础知识",
-    "9": "第2讲 · 算法和顺序结构",
-    "10": "第3讲 · 选择结构",
-    "11": "第4讲 · 循环结构",
-    "12": "第5讲 · 列表"
+    "7": "字典与集合",
+    "8": "函数与模块",
+    "9": "面向对象程序设计",
+    "10": "文件操作",
+    "11": "异常处理",
+    "12": "图形绘制",
+    "13": "图形用户界面",
+    "100": "第0讲 · 绪论",
+    "101": "第1讲 · 基础知识",
+    "102": "第2讲 · 算法和顺序结构",
+    "103": "第3讲 · 选择结构",
+    "104": "第4讲 · 循环结构",
+    "105": "第5讲 · 列表"
   },
   "questions": [
     {
@@ -867,8 +874,683 @@
       "answer": "B"
     },
     {
-      "id": "P0-01",
+      "id": "7-01",
       "chapter": 7,
+      "text": "Python 语句 print(type({1:1,2:2,3:3,4:4})) 的输出结果是（ ）。",
+      "options": {
+        "A": "<class 'tuple'>",
+        "B": "<class 'dict'>",
+        "C": "<class 'set'>",
+        "D": "<class 'frozenset'>"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "7-02",
+      "chapter": 7,
+      "text": "以下不能创建字典的语句是（ ）。",
+      "options": {
+        "A": "dict1={}",
+        "B": "dict2={3:5}",
+        "C": "dict3=dict([2,5],[3,4])",
+        "D": "dict4=dict(([1,2],[3,4]))"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "7-03",
+      "chapter": 7,
+      "text": "对于字典 D={'A':10,'B':20,'C':30,'D':40}，对第 4 个字典元素的访问形式是（ ）。",
+      "options": {
+        "A": "D[3]",
+        "B": "D[4]",
+        "C": "D[D]",
+        "D": "D['D']"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "7-04",
+      "chapter": 7,
+      "text": "对于字典 D={'A':10,'B':20,'C':30,'D':40}，len(D) 的值是（ ）。",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "10",
+        "D": "12"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "7-05",
+      "chapter": 7,
+      "text": "对于字典 D={'A':10,'B':20,'C':30,'D':40}，sum(list(D.values())) 的值是（ ）。",
+      "options": {
+        "A": "10",
+        "B": "100",
+        "C": "40",
+        "D": "200"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "7-06",
+      "chapter": 7,
+      "text": "以下不能创建集合的语句是（ ）。",
+      "options": {
+        "A": "s1=set()",
+        "B": "s2=set(\"abcd\")",
+        "C": "s3={}",
+        "D": "s4=frozenset((3,2,1))"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "7-07",
+      "chapter": 7,
+      "text": "设 a=set([1,2,2,3,3,3,4,4,4,4])，则 a.remove(4) 的值是（ ）。",
+      "options": {
+        "A": "{1, 2, 3}",
+        "B": "{1, 2, 2, 3, 3, 3, 4, 4, 4}",
+        "C": "{1, 2, 2, 3, 3, 3}",
+        "D": "[1, 2, 2, 3, 3, 3, 4, 4, 4]"
+      },
+      "answer": "A",
+      "note": "a.remove(4) 会原地修改集合使 a 变为 {1, 2, 3}；注意该函数本身的返回值实际上是 None，本题原意为询问执行后集合 a 的值。"
+    },
+    {
+      "id": "7-08",
+      "chapter": 7,
+      "text": "下列语句执行后的结果是（ ）。\n\nfruits={'apple':3,'banana':4,'pear':5}\nfruits['banana']=7\nprint(sum(fruits.values()))",
+      "options": {
+        "A": "7",
+        "B": "19",
+        "C": "12",
+        "D": "15"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "7-09",
+      "chapter": 7,
+      "text": "下列语句执行后的结果是（ ）。\n\nd1={1:'food'}\nd2={1:'食品',2:'饮料'}\nd1.update(d2)\nprint(d1[1])",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "食品",
+        "D": "饮料"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "7-10",
+      "chapter": 7,
+      "text": "下列 Python 程序的运行结果是（ ）。\n\ns1=set([1,2,2,3,3,3,4])\ns2={1,2,5,6,4}\nprint(s1&s2-s1.intersection(s2))",
+      "options": {
+        "A": "{1, 2, 4}",
+        "B": "set()",
+        "C": "[1,2,2,3,3,3,4]",
+        "D": "{1,2,5,6,4}"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "8-01",
+      "chapter": 8,
+      "text": "下列选项中不属于函数优点的是（ ）。",
+      "options": {
+        "A": "减少代码重复",
+        "B": "使程序模块化",
+        "C": "使程序便于阅读",
+        "D": "便于发挥程序员的创造力"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "8-02",
+      "chapter": 8,
+      "text": "关于函数的说法中正确的是（ ）。",
+      "options": {
+        "A": "函数定义时必须有形参",
+        "B": "函数中定义的变量只在该函数体中起作用",
+        "C": "函数定义时必须带 return 语句",
+        "D": "实参与形参的个数可以不相同，类型可以任意"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "8-03",
+      "chapter": 8,
+      "text": "以下关于函数说法正确的是（ ）。",
+      "options": {
+        "A": "函数的实际参数和形式参数必须同名",
+        "B": "函数的形式参数既可以是变量也可以是常量",
+        "C": "函数的实际参数不可以是表达式",
+        "D": "函数的实际参数可以是其他函数的调用"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "8-04",
+      "chapter": 8,
+      "text": "关于装饰器，下列说法中错误的是（ ）。",
+      "options": {
+        "A": "装饰器是用来包装函数的函数",
+        "B": "装饰器有利于实现代码的复用",
+        "C": "装饰器中一定要返回一个函数对象",
+        "D": "一个函数只能用一个装饰器修饰"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "8-05",
+      "chapter": 8,
+      "text": "调用装饰器的格式是（ ）。",
+      "options": {
+        "A": "#装饰器名",
+        "B": "@装饰器名",
+        "C": "$装饰器名",
+        "D": "%装饰器名"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "8-06",
+      "chapter": 8,
+      "text": "有以下两个程序。\n\n程序一：\nx=[1,2,3]\ndef f(x):\n    x=x+[4]\nf(x)\nprint(x)\n\n程序二：\nx=[1,2,3]\ndef f(x):\n    x+=[4]\nf(x)\nprint(x)\n\n下列说法正确的是（ ）。",
+      "options": {
+        "A": "两个程序均能正确运行，但结果不同",
+        "B": "两个程序的运行结果相同",
+        "C": "程序一能正确运行，程序二不能",
+        "D": "程序一不能正确运行，程序二能"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "8-07",
+      "chapter": 8,
+      "text": "已知 f=lambda x,y:x+y，则 f([4],[1,2,3]) 的值是（ ）。",
+      "options": {
+        "A": "[1, 2, 3, 4]",
+        "B": "10",
+        "C": "[4, 1, 2, 3]",
+        "D": "{1, 2, 3, 4}"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "8-08",
+      "chapter": 8,
+      "text": "下列程序的运行结果是（ ）。\n\nf=[lambda x=1:x*2,lambda x:x**2]\nprint(f[1](f[0](3)))",
+      "options": {
+        "A": "1",
+        "B": "6",
+        "C": "9",
+        "D": "36"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "8-09",
+      "chapter": 8,
+      "text": "下列程序的运行结果是（ ）。\n\ndef f(x=2,y=0):\n    return x-y\ny=f(y=f(),x=5)\nprint(y)",
+      "options": {
+        "A": "-3",
+        "B": "3",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "8-10",
+      "chapter": 8,
+      "text": "output.py 文件和 test.py 文件内容如下，且 output.py 和 test.py 位于同一文件夹中，那么运行 test.py 的输出结果是（ ）。\n\n#output.py\ndef show():\n    print(__name__)\n\n#test.py\nimport output\nif __name__=='__main__':\n    output.show()",
+      "options": {
+        "A": "output",
+        "B": "__name__",
+        "C": "test",
+        "D": "__main__"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "9-01",
+      "chapter": 9,
+      "text": "下列说法中不正确的是（ ）。",
+      "options": {
+        "A": "类是对象的模板，而对象是类的实例",
+        "B": "实例属性名如果以 __ 开头，就变成了一个私有变量",
+        "C": "只有在类的内部才可以访问类的私有变量，外部不能访问",
+        "D": "在 Python 中，一个子类只能有一个父类"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "9-02",
+      "chapter": 9,
+      "text": "下列选项中不是面向对象程序设计基本特征的是（ ）。",
+      "options": {
+        "A": "继承",
+        "B": "多态",
+        "C": "可维护性",
+        "D": "封装"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "9-03",
+      "chapter": 9,
+      "text": "在方法定义中，访问实例属性 x 的格式是（ ）。",
+      "options": {
+        "A": "x",
+        "B": "self.x",
+        "C": "self[x]",
+        "D": "self.getx()"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "9-04",
+      "chapter": 9,
+      "text": "下列程序的执行结果是（ ）。\n\nclass Point:\n    x=10\n    y=10\n    def __init__(self,x,y):\n        self.x=x\n        self.y=y\npt=Point(20,20)\nprint(pt.x,pt.y)",
+      "options": {
+        "A": "10 20",
+        "B": "20 10",
+        "C": "10 10",
+        "D": "20 20"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "9-05",
+      "chapter": 9,
+      "text": "下列程序的执行结果是（ ）。\n\nclass C():\n    f=10\nclass C1(C):\n    pass\nprint(C.f,C1.f)",
+      "options": {
+        "A": "10 10",
+        "B": "10 pass",
+        "C": "pass 10",
+        "D": "运行出错"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "10-01",
+      "chapter": 10,
+      "text": "在读写文件之前，用于创建文件对象的函数是（ ）。",
+      "options": {
+        "A": "open",
+        "B": "create",
+        "C": "file",
+        "D": "folder"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "10-02",
+      "chapter": 10,
+      "text": "关于语句 f=open('demo.txt','r')，下列说法不正确的是（ ）。",
+      "options": {
+        "A": "demo.txt 文件必须已经存在",
+        "B": "只能从 demo.txt 文件读数据，而不能向该文件写数据。",
+        "C": "只能向 demo.txt 文件写数据，而不能从该文件读数据。",
+        "D": "“r”方式是默认的文件打开方式"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "10-03",
+      "chapter": 10,
+      "text": "下列程序的输出结果是（ ）。\n\nf=open('c:\\\\out.txt','w+')\nf.write('Python')\nf.seek(0)\nc=f.read(2)\nprint(c)\nf.close()",
+      "options": {
+        "A": "Pyth",
+        "B": "Python",
+        "C": "Py",
+        "D": "th"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "10-04",
+      "chapter": 10,
+      "text": "下列程序的输出结果是（ ）。\n\nf=open('f.txt','w')\nf.writelines(['Python programming.'])\nf.close()\nf=open('f.txt','rb')\nf.seek(10,1)\nprint(f.tell())",
+      "options": {
+        "A": "1",
+        "B": "10",
+        "C": "gramming",
+        "D": "Python"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "10-05",
+      "chapter": 10,
+      "text": "下列语句的作用是（ ）。\n\n>>> import os\n>>> os.mkdir(\"d:\\\\ppp\")",
+      "options": {
+        "A": "在 D 盘当前文件夹下建立 ppp 文本文件",
+        "B": "在 D 盘根文件夹下建立 ppp 文本文件",
+        "C": "在 D 盘当前文件夹下建立 ppp 文件夹",
+        "D": "在 D 盘根文件夹下建立 ppp 文件夹"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "11-01",
+      "chapter": 11,
+      "text": "下列关于 Python 异常处理的描述中，不正确的是（ ）。",
+      "options": {
+        "A": "异常处理可以通过 try-except 语句实现。",
+        "B": "任何需要检测的语句必须在 try 语句块中执行，并由 except 语句处理异常。",
+        "C": "raise 语句引发异常后，它后面的语句不再执行。",
+        "D": "except 语句处理异常最多有两个分支。"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "11-02",
+      "chapter": 11,
+      "text": "以下关于异常处理 try 语句块的说法，不正确的是（ ）。",
+      "options": {
+        "A": "finally 语句中的代码段始终要被执行",
+        "B": "一个 try 块后接一个或多个 except 块",
+        "C": "一个 try 块后接一个或多个 finally 块",
+        "D": "try 必须与 except 或 finally 块一起使用"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "11-03",
+      "chapter": 11,
+      "text": "Python 异常处理机制中没有（ ）语句。",
+      "options": {
+        "A": "try",
+        "B": "throw",
+        "C": "assert",
+        "D": "finally"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "11-04",
+      "chapter": 11,
+      "text": "如果以负数作为平方根函数 math.sqrt() 的参数，将产生（ ）。",
+      "options": {
+        "A": "死循环",
+        "B": "复数",
+        "C": "ValueError 异常",
+        "D": "finally"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "11-05",
+      "chapter": 11,
+      "text": "下列程序的输出结果是（ ）。\n\ntry:\n    x=1/2\nexcept ZeroDivisionError:\n    print('AAA')",
+      "options": {
+        "A": "0",
+        "B": "0.5",
+        "C": "AAA",
+        "D": "无输出"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "11-06",
+      "chapter": 11,
+      "text": "下列程序的输出结果是（ ）。\n\nx=10\nraise Exception(\"AAA\")\nx+=10\nprint(\"x=\",x)",
+      "options": {
+        "A": "Exception: AAA",
+        "B": "10",
+        "C": "20",
+        "D": "x=20"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "12-01",
+      "chapter": 12,
+      "text": "画布坐标系的坐标原点是主窗口的（ ）。",
+      "options": {
+        "A": "左上角",
+        "B": "左下角",
+        "C": "右上角",
+        "D": "右下角"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "12-02",
+      "chapter": 12,
+      "text": "从画布 c 删除图形对象 r，使用的命令是（ ）。",
+      "options": {
+        "A": "c.pack(r)",
+        "B": "r.pack(c)",
+        "C": "r.delete(c)",
+        "D": "c.delete(r)"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "12-03",
+      "chapter": 12,
+      "text": "从画布 c 中将矩形对象 r 在 x 方向移动 20 像素，在 y 方向移动 10 像素，执行的语句是（ ）。",
+      "options": {
+        "A": "r.move(c,20,10)",
+        "B": "r.remove(c,10,20)",
+        "C": "c.move(r,20,10)",
+        "D": "c.move(r,10,20)"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "12-04",
+      "chapter": 12,
+      "text": "以下不能表示红色的是（ ）。",
+      "options": {
+        "A": "red5",
+        "B": "#f00",
+        "C": "#ff0000",
+        "D": "#fff000000"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "12-05",
+      "chapter": 12,
+      "text": "以下不能绘制正方形的图形对象是（ ）。",
+      "options": {
+        "A": "矩形",
+        "B": "图像",
+        "C": "多边形",
+        "D": "线条"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "12-06",
+      "chapter": 12,
+      "text": "语句 c.create_arc(20,20,100,100,style=PIESLICE) 执行后，得到的图形是（ ）。",
+      "options": {
+        "A": "曲线",
+        "B": "弧",
+        "C": "扇形",
+        "D": "弓形"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "12-07",
+      "chapter": 12,
+      "text": "下列程序运行后，得到的图形是（ ）。\n\nfrom tkinter import *\nw=Tk()\nc=Canvas(w,bg='white')\nc.create_oval(50,50,150,150,fill='red')\nc.create_oval(50,150,150,250,fill='red')\nc.pack()\nw.mainloop()",
+      "options": {
+        "A": "两个相交的大小一样的圆",
+        "B": "两个同心圆",
+        "C": "两个相切的大小不一样的圆",
+        "D": "两个相切的大小一样的圆"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "12-08",
+      "chapter": 12,
+      "text": "下列程序运行后，得到的图形是（ ）。\n\nfrom turtle import *\nreset()\nup()\ngoto(100,100)",
+      "options": {
+        "A": "只移动坐标不作图",
+        "B": "水平直线",
+        "C": "垂直直线",
+        "D": "斜线"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "12-09",
+      "chapter": 12,
+      "text": "graphics 模块中可以绘制从点（10，20）到点（30，40）直线的语句是（ ）。",
+      "options": {
+        "A": "Line(10,20,30,40)",
+        "B": "Line((10,20),(30,40))",
+        "C": "Line(10,30,20,40)",
+        "D": "Line(Point(10,20),Point(30,40)).draw(w)"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "12-10",
+      "chapter": 12,
+      "text": "graphics 模块中 color.rgb(250,0,0) 表示的颜色是（ ）。",
+      "options": {
+        "A": "黑色",
+        "B": "绿色",
+        "C": "红色",
+        "D": "蓝色"
+      },
+      "answer": "C",
+      "note": "RGB 中红色分量为 250、绿蓝分量为 0，对应红色（注：Zelle 的 graphics.py 实际函数名为 color_rgb）。"
+    },
+    {
+      "id": "13-01",
+      "chapter": 13,
+      "text": "下列控件类中，可用于创建单行文本框的是（ ）。",
+      "options": {
+        "A": "Button",
+        "B": "Label",
+        "C": "Entry",
+        "D": "Text"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "13-02",
+      "chapter": 13,
+      "text": "如果要输入学生的兴趣爱好，比较好的方法是采用（ ）。",
+      "options": {
+        "A": "单选按钮",
+        "B": "复选框",
+        "C": "文本框",
+        "D": "列表框"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "13-03",
+      "chapter": 13,
+      "text": "如果要输入学生的性别，比较好的方法是采用（ ）。",
+      "options": {
+        "A": "单选按钮",
+        "B": "复选框",
+        "C": "文本框",
+        "D": "列表框"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "13-04",
+      "chapter": 13,
+      "text": "为使 tkinter 模块创建的按钮起作用，应在创建按钮时，为按钮控件类的（ ）方法指明回调函数或语句。",
+      "options": {
+        "A": "pack",
+        "B": "command",
+        "C": "text",
+        "D": "bind"
+      },
+      "answer": "D",
+      "note": "bind() 是控件的事件绑定方法；若在创建 Button(...) 时通过参数指定回调，则使用 command 选项。"
+    },
+    {
+      "id": "13-05",
+      "chapter": 13,
+      "text": "关于 tkinter 主窗口和顶层窗口（Toplevel 对象）关系的描述，错误的是（ ）。",
+      "options": {
+        "A": "关闭主窗口，则自动关闭顶层窗口",
+        "B": "创建顶层窗口，则自动创建主窗口",
+        "C": "顶层窗口和主窗口是相互独立的",
+        "D": "顶层窗口不能脱离主窗口而存在"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "13-06",
+      "chapter": 13,
+      "text": "下列选项中，可用于将 tkinter 模块创建的控件放置于窗体的是（ ）。",
+      "options": {
+        "A": "pack",
+        "B": "show",
+        "C": "set",
+        "D": "bind"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "13-07",
+      "chapter": 13,
+      "text": "事件 <Button-1> 表示（ ）。",
+      "options": {
+        "A": "单击鼠标右键",
+        "B": "单击鼠标左键",
+        "C": "双击鼠标右键",
+        "D": "双击鼠标左键"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "13-08",
+      "chapter": 13,
+      "text": "以下表示按下回车键事件的是（ ）。",
+      "options": {
+        "A": "<↙>",
+        "B": "<回车>",
+        "C": "<Enter>",
+        "D": "<Return>"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "13-09",
+      "chapter": 13,
+      "text": "在下列程序运行后按回车键，此时出现的结果是（ ）。\n\ndef cb1():\n    print('button1')\ndef cb2(Event):\n    print('button2')\nfrom tkinter import *\nw=Tk()\nb1=Button(w,text='Button1',command=cb1)\nb2=Button(w,text='Button2')\nb2.bind(\"<Return>\",cb2)\nb1.pack()\nb2.pack()\nb2.focus_set()\nw.mainloop()",
+      "options": {
+        "A": "button1",
+        "B": "button2",
+        "C": "Button1",
+        "D": "Button2"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "13-10",
+      "chapter": 13,
+      "text": "关于下列程序运行结果的描述，正确的是（ ）。\n\ndef hf():\n    tkinter.messagebox.showinfo(\"Hello\",\"Python Programming!\")\nimport tkinter\nimport tkinter.messagebox\nwin=tkinter.Tk()\ntkinter.Button(win,text=\"开始\",command=hf).pack()\nwin.mainloop()",
+      "options": {
+        "A": "在主窗口显示“Hello”和“Python Programming!”两行文字",
+        "B": "单击“开始”按钮后在主窗口中显示“Python Programming!”文字",
+        "C": "单击“开始”按钮弹出“Hello”信息提示框",
+        "D": "单击“Hello”按钮弹出“开始”信息提示框"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "P0-01",
+      "chapter": 100,
       "text": "计算机内部存储和处理信息主要以哪一种进制为基础？",
       "options": {
         "A": "二进制",
@@ -883,7 +1565,7 @@
     },
     {
       "id": "P0-02",
-      "chapter": 7,
+      "chapter": 100,
       "text": "下列哪一项属于系统软件？",
       "options": {
         "A": "绘图软件",
@@ -898,7 +1580,7 @@
     },
     {
       "id": "P0-03",
-      "chapter": 7,
+      "chapter": 100,
       "text": "应用软件最主要的作用是什么？",
       "options": {
         "A": "决定电脑采用几进制",
@@ -913,7 +1595,7 @@
     },
     {
       "id": "P0-04",
-      "chapter": 7,
+      "chapter": 100,
       "text": "根据课件，软件通常可以概括为哪两部分？",
       "options": {
         "A": "程序和文档",
@@ -928,7 +1610,7 @@
     },
     {
       "id": "P0-05",
-      "chapter": 7,
+      "chapter": 100,
       "text": "以下哪一个更像高级程序设计语言的代码？",
       "options": {
         "A": "二进制机器码",
@@ -943,7 +1625,7 @@
     },
     {
       "id": "P0-06",
-      "chapter": 7,
+      "chapter": 100,
       "text": "Python 的设计者是谁？",
       "options": {
         "A": "Bill Gates",
@@ -958,7 +1640,7 @@
     },
     {
       "id": "P0-07",
-      "chapter": 7,
+      "chapter": 100,
       "text": "Python 3 与 Python 2 的兼容性，下列描述正确的是？",
       "options": {
         "A": "不完全兼容",
@@ -973,7 +1655,7 @@
     },
     {
       "id": "P0-08",
-      "chapter": 7,
+      "chapter": 100,
       "text": "Python 名称的由来与下面哪项有关？",
       "options": {
         "A": "一台计算机",
@@ -988,7 +1670,7 @@
     },
     {
       "id": "P0-09",
-      "chapter": 7,
+      "chapter": 100,
       "text": "下列哪一项是课件列出的 Python 特点？",
       "options": {
         "A": "源代码不可读",
@@ -1003,7 +1685,7 @@
     },
     {
       "id": "P0-10",
-      "chapter": 7,
+      "chapter": 100,
       "text": "Python 使用什么来表示代码块之间的层次关系？",
       "options": {
         "A": "文件大小",
@@ -1018,7 +1700,7 @@
     },
     {
       "id": "P0-11",
-      "chapter": 7,
+      "chapter": 100,
       "text": "利用随机点估算圆周率时，点 (x,y) 落在单位圆内的判断条件是？",
       "options": {
         "A": "x+y>1",
@@ -1033,7 +1715,7 @@
     },
     {
       "id": "P0-12",
-      "chapter": 7,
+      "chapter": 100,
       "text": "1 Byte（字节）等于多少 bit（位）？",
       "options": {
         "A": "16",
@@ -1048,7 +1730,7 @@
     },
     {
       "id": "P1-01",
-      "chapter": 8,
+      "chapter": 101,
       "text": "课件认为 Python 语言中最基本的概念是什么？",
       "options": {
         "A": "对象",
@@ -1063,7 +1745,7 @@
     },
     {
       "id": "P1-02",
-      "chapter": 8,
+      "chapter": 101,
       "text": "关于 Python 变量，下列说法正确的是？",
       "options": {
         "A": "可以通过再次赋值指向不同类型的对象",
@@ -1078,7 +1760,7 @@
     },
     {
       "id": "P1-03",
-      "chapter": 8,
+      "chapter": 101,
       "text": "执行 isinstance(3, int) 的结果是？",
       "options": {
         "A": "True",
@@ -1093,7 +1775,7 @@
     },
     {
       "id": "P1-04",
-      "chapter": 8,
+      "chapter": 101,
       "text": "执行 type([1, 2, 3])，返回的类型是？",
       "options": {
         "A": "tuple",
@@ -1108,7 +1790,7 @@
     },
     {
       "id": "P1-05",
-      "chapter": 8,
+      "chapter": 101,
       "text": "执行 x=3; y=x; x=x+6 后，y 的值是？",
       "options": {
         "A": "6",
@@ -1123,7 +1805,7 @@
     },
     {
       "id": "P1-06",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 提供的自动回收不再使用的内存的机制称为？",
       "options": {
         "A": "手动编译",
@@ -1138,7 +1820,7 @@
     },
     {
       "id": "P1-07",
-      "chapter": 8,
+      "chapter": 101,
       "text": "下列标识符命名规则中正确的是？",
       "options": {
         "A": "变量名可含空格",
@@ -1153,7 +1835,7 @@
     },
     {
       "id": "P1-08",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 中的关键字（如 if、for）能否直接作为普通变量名？",
       "options": {
         "A": "可以任意使用",
@@ -1168,7 +1850,7 @@
     },
     {
       "id": "P1-09",
-      "chapter": 8,
+      "chapter": 101,
       "text": "下列哪个是合法的 Python 二进制整数写法？",
       "options": {
         "A": "2b1010",
@@ -1183,7 +1865,7 @@
     },
     {
       "id": "P1-10",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 十六进制整数常用哪个前缀？",
       "options": {
         "A": "0z",
@@ -1198,7 +1880,7 @@
     },
     {
       "id": "P1-11",
-      "chapter": 8,
+      "chapter": 101,
       "text": "表达式 9.34e2 的值是多少？",
       "options": {
         "A": "934.0",
@@ -1213,7 +1895,7 @@
     },
     {
       "id": "P1-12",
-      "chapter": 8,
+      "chapter": 101,
       "text": "对于复数 z=3+4j，z.imag 的值是？",
       "options": {
         "A": "7.0",
@@ -1228,7 +1910,7 @@
     },
     {
       "id": "P1-13",
-      "chapter": 8,
+      "chapter": 101,
       "text": "想直接表示一个跨越多行的字符串，通常使用什么？",
       "options": {
         "A": "单独一个单引号",
@@ -1243,7 +1925,7 @@
     },
     {
       "id": "P1-14",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 字符串中的转义字符 \\t 通常表示什么？",
       "options": {
         "A": "换行",
@@ -1258,7 +1940,7 @@
     },
     {
       "id": "P1-15",
-      "chapter": 8,
+      "chapter": 101,
       "text": "执行 len(\"Hello\") 的结果是？",
       "options": {
         "A": "6",
@@ -1273,7 +1955,7 @@
     },
     {
       "id": "P1-16",
-      "chapter": 8,
+      "chapter": 101,
       "text": "在 Python 3 中，表达式 -13//10 的结果是？",
       "options": {
         "A": "-1.3",
@@ -1288,7 +1970,7 @@
     },
     {
       "id": "P1-17",
-      "chapter": 8,
+      "chapter": 101,
       "text": "表达式 \"ha\"*3 的结果是？",
       "options": {
         "A": "ha3",
@@ -1303,7 +1985,7 @@
     },
     {
       "id": "P1-18",
-      "chapter": 8,
+      "chapter": 101,
       "text": "下面哪个函数可以把单个字符转换为其 Unicode 码点整数？",
       "options": {
         "A": "chr()",
@@ -1318,7 +2000,7 @@
     },
     {
       "id": "P1-19",
-      "chapter": 8,
+      "chapter": 101,
       "text": "执行 x=[1,2,3]; del x[1] 后，x 是什么？",
       "options": {
         "A": "[1,3]",
@@ -1333,7 +2015,7 @@
     },
     {
       "id": "P1-20",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 3 中，input() 默认返回什么类型？",
       "options": {
         "A": "float",
@@ -1348,7 +2030,7 @@
     },
     {
       "id": "P1-21",
-      "chapter": 8,
+      "chapter": 101,
       "text": "要调用数学模块 math 的函数，一般先使用哪句？",
       "options": {
         "A": "import math",
@@ -1363,7 +2045,7 @@
     },
     {
       "id": "P1-22",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 代码中，通常建议一个缩进层级使用几个空格？",
       "options": {
         "A": "8",
@@ -1378,7 +2060,7 @@
     },
     {
       "id": "P1-23",
-      "chapter": 8,
+      "chapter": 101,
       "text": "Python 代码中，# 的常见作用是什么？",
       "options": {
         "A": "进行整数除法",
@@ -1393,7 +2075,7 @@
     },
     {
       "id": "P1-24",
-      "chapter": 8,
+      "chapter": 101,
       "text": "下列哪个扩展名通常表示 Python 字节码文件？",
       "options": {
         "A": ".css",
@@ -1408,7 +2090,7 @@
     },
     {
       "id": "P2-01",
-      "chapter": 9,
+      "chapter": 102,
       "text": "程序设计的一般步骤中，通常先做什么？",
       "options": {
         "A": "购买服务器",
@@ -1423,7 +2105,7 @@
     },
     {
       "id": "P2-02",
-      "chapter": 9,
+      "chapter": 102,
       "text": "算法可以理解为什么？",
       "options": {
         "A": "仅是一种编程语言",
@@ -1438,7 +2120,7 @@
     },
     {
       "id": "P2-03",
-      "chapter": 9,
+      "chapter": 102,
       "text": "下列哪项可以用于描述算法？",
       "options": {
         "A": "鼠标型号",
@@ -1453,7 +2135,7 @@
     },
     {
       "id": "P2-04",
-      "chapter": 9,
+      "chapter": 102,
       "text": "算法的“有穷性”强调什么？",
       "options": {
         "A": "最终可以在有限步骤内结束",
@@ -1468,7 +2150,7 @@
     },
     {
       "id": "P2-05",
-      "chapter": 9,
+      "chapter": 102,
       "text": "根据课件，算法对输出的要求是什么？",
       "options": {
         "A": "只能产生布尔值",
@@ -1483,7 +2165,7 @@
     },
     {
       "id": "P2-06",
-      "chapter": 9,
+      "chapter": 102,
       "text": "结构化程序设计的三种基本结构是？",
       "options": {
         "A": "键盘、鼠标、显示器",
@@ -1498,7 +2180,7 @@
     },
     {
       "id": "P2-07",
-      "chapter": 9,
+      "chapter": 102,
       "text": "课件提到结构化程序结构的一个典型特征是？",
       "options": {
         "A": "有多个入口",
@@ -1513,7 +2195,7 @@
     },
     {
       "id": "P2-08",
-      "chapter": 9,
+      "chapter": 102,
       "text": "运行 a,b=2,5; a,b=b,a 后，a、b 分别为？",
       "options": {
         "A": "5 和 2",
@@ -1528,7 +2210,7 @@
     },
     {
       "id": "P2-09",
-      "chapter": 9,
+      "chapter": 102,
       "text": "用户输入 23 后，name=input() 得到的值是什么？",
       "options": {
         "A": "字符串 \"23\"",
@@ -1543,7 +2225,7 @@
     },
     {
       "id": "P2-10",
-      "chapter": 9,
+      "chapter": 102,
       "text": "print(\"A\",\"B\",sep=\"-\") 会输出什么？",
       "options": {
         "A": "A-B",
@@ -1558,7 +2240,7 @@
     },
     {
       "id": "P2-11",
-      "chapter": 9,
+      "chapter": 102,
       "text": "print(\"Hi\",end=\"!\") 中 end 的作用是什么？",
       "options": {
         "A": "控制循环次数",
@@ -1573,7 +2255,7 @@
     },
     {
       "id": "P2-12",
-      "chapter": 9,
+      "chapter": 102,
       "text": "\"{:.2f}\".format(3.14159) 的结果是？",
       "options": {
         "A": "\"3.14\"",
@@ -1588,7 +2270,7 @@
     },
     {
       "id": "P2-13",
-      "chapter": 9,
+      "chapter": 102,
       "text": "BMI 的计算公式是哪一个？",
       "options": {
         "A": "体重+身高",
@@ -1603,7 +2285,7 @@
     },
     {
       "id": "P2-14",
-      "chapter": 9,
+      "chapter": 102,
       "text": "把摄氏温度 c 转换为华氏温度 f，正确公式是？",
       "options": {
         "A": "f=c*32",
@@ -1618,7 +2300,7 @@
     },
     {
       "id": "P3-01",
-      "chapter": 10,
+      "chapter": 103,
       "text": "Python 中“不等于”使用哪个运算符？",
       "options": {
         "A": "<>",
@@ -1633,7 +2315,7 @@
     },
     {
       "id": "P3-02",
-      "chapter": 10,
+      "chapter": 103,
       "text": "表达式 2+3>4 的结果是？",
       "options": {
         "A": "True",
@@ -1648,7 +2330,7 @@
     },
     {
       "id": "P3-03",
-      "chapter": 10,
+      "chapter": 103,
       "text": "逻辑运算符的优先级从高到低是？",
       "options": {
         "A": "and、or、not",
@@ -1663,7 +2345,7 @@
     },
     {
       "id": "P3-04",
-      "chapter": 10,
+      "chapter": 103,
       "text": "已知 x=6，表达式 x>3 and x<10 的结果是？",
       "options": {
         "A": "None",
@@ -1678,7 +2360,7 @@
     },
     {
       "id": "P3-05",
-      "chapter": 10,
+      "chapter": 103,
       "text": "设 m=12、n=3，判断 m 可以被 n 整除应使用？",
       "options": {
         "A": "m+n==0",
@@ -1693,7 +2375,7 @@
     },
     {
       "id": "P3-06",
-      "chapter": 10,
+      "chapter": 103,
       "text": "判断 year 是闰年的表达式，哪一项正确？",
       "options": {
         "A": "year%100==0",
@@ -1708,7 +2390,7 @@
     },
     {
       "id": "P3-07",
-      "chapter": 10,
+      "chapter": 103,
       "text": "执行 False and (1/0>0) 会发生什么？",
       "options": {
         "A": "返回 False，不会除零",
@@ -1723,7 +2405,7 @@
     },
     {
       "id": "P3-08",
-      "chapter": 10,
+      "chapter": 103,
       "text": "表达式 3 in (1,2,3) 的结果是？",
       "options": {
         "A": "None",
@@ -1738,7 +2420,7 @@
     },
     {
       "id": "P3-09",
-      "chapter": 10,
+      "chapter": 103,
       "text": "身份运算符 is 主要用来判断什么？",
       "options": {
         "A": "两个字符串长度是否相同",
@@ -1753,7 +2435,7 @@
     },
     {
       "id": "P3-10",
-      "chapter": 10,
+      "chapter": 103,
       "text": "if 语句条件后面不能漏掉什么符号？",
       "options": {
         "A": "冒号 :",
@@ -1768,7 +2450,7 @@
     },
     {
       "id": "P3-11",
-      "chapter": 10,
+      "chapter": 103,
       "text": "已知 flag=0，执行 if flag: print(\"YES\") 会怎样？",
       "options": {
         "A": "报语法错误",
@@ -1783,7 +2465,7 @@
     },
     {
       "id": "P3-12",
-      "chapter": 10,
+      "chapter": 103,
       "text": "if…else 结构属于哪一种选择结构？",
       "options": {
         "A": "双分支",
@@ -1798,7 +2480,7 @@
     },
     {
       "id": "P3-13",
-      "chapter": 10,
+      "chapter": 103,
       "text": "多个条件依次判断时，通常使用哪种结构？",
       "options": {
         "A": "while…for",
@@ -1813,7 +2495,7 @@
     },
     {
       "id": "P3-14",
-      "chapter": 10,
+      "chapter": 103,
       "text": "按课件的 BMI 分支判断，BMI=22 应归为哪一类？",
       "options": {
         "A": "过轻",
@@ -1828,7 +2510,7 @@
     },
     {
       "id": "P3-15",
-      "chapter": 10,
+      "chapter": 103,
       "text": "在嵌套 if 中，else 一般与哪一个 if 配对？",
       "options": {
         "A": "最近的、同缩进层级的未配对 if",
@@ -1843,7 +2525,7 @@
     },
     {
       "id": "P3-16",
-      "chapter": 10,
+      "chapter": 103,
       "text": "表达式 5 if 2>3 else 9 的结果是？",
       "options": {
         "A": "2",
@@ -1858,7 +2540,7 @@
     },
     {
       "id": "P4-01",
-      "chapter": 11,
+      "chapter": 104,
       "text": "while 循环每轮开始前主要检查什么？",
       "options": {
         "A": "变量名是否合法",
@@ -1873,7 +2555,7 @@
     },
     {
       "id": "P4-02",
-      "chapter": 11,
+      "chapter": 104,
       "text": "为了避免 while 死循环，通常应注意什么？",
       "options": {
         "A": "不用缩进",
@@ -1888,7 +2570,7 @@
     },
     {
       "id": "P4-03",
-      "chapter": 11,
+      "chapter": 104,
       "text": "while…else 结构中，else 一般在什么情况下执行？",
       "options": {
         "A": "循环正常结束时",
@@ -1903,7 +2585,7 @@
     },
     {
       "id": "P4-04",
-      "chapter": 11,
+      "chapter": 104,
       "text": "计算 1+2+…+100 时，累加变量一般初始化为什么？",
       "options": {
         "A": "100",
@@ -1918,7 +2600,7 @@
     },
     {
       "id": "P4-05",
-      "chapter": 11,
+      "chapter": 104,
       "text": "使用 num//=10 处理正整数时，通常会怎样？",
       "options": {
         "A": "把数字乘以 10",
@@ -1933,7 +2615,7 @@
     },
     {
       "id": "P4-06",
-      "chapter": 11,
+      "chapter": 104,
       "text": "将正整数 147 逆序为 741 时，循环里常使用哪个操作获取个位？",
       "options": {
         "A": "num**10",
@@ -1948,7 +2630,7 @@
     },
     {
       "id": "P4-07",
-      "chapter": 11,
+      "chapter": 104,
       "text": "判断整数 n 是否为素数时，下列哪项是正确的？",
       "options": {
         "A": "只需要检查 2 到 √n 附近的候选因子",
@@ -1963,7 +2645,7 @@
     },
     {
       "id": "P4-08",
-      "chapter": 11,
+      "chapter": 104,
       "text": "课件中的角谷猜想步骤：对于奇数 n，下一步变成什么？",
       "options": {
         "A": "n+2",
@@ -1978,7 +2660,7 @@
     },
     {
       "id": "P4-09",
-      "chapter": 11,
+      "chapter": 104,
       "text": "for x in [10,20,30]: 的循环体一共执行几次？",
       "options": {
         "A": "2",
@@ -1993,7 +2675,7 @@
     },
     {
       "id": "P4-10",
-      "chapter": 11,
+      "chapter": 104,
       "text": "执行 list(range(5)) 会得到什么？",
       "options": {
         "A": "[0,1,2,3,4]",
@@ -2008,7 +2690,7 @@
     },
     {
       "id": "P4-11",
-      "chapter": 11,
+      "chapter": 104,
       "text": "range(2,8,2) 产生的数字序列为？",
       "options": {
         "A": "8,6,4,2",
@@ -2023,7 +2705,7 @@
     },
     {
       "id": "P4-12",
-      "chapter": 11,
+      "chapter": 104,
       "text": "斐波那契数列 1,1,2,3,5 后一项是？",
       "options": {
         "A": "10",
@@ -2038,7 +2720,7 @@
     },
     {
       "id": "P4-13",
-      "chapter": 11,
+      "chapter": 104,
       "text": "循环体中执行 break，会发生什么？",
       "options": {
         "A": "终止整个 Python 解释器",
@@ -2053,7 +2735,7 @@
     },
     {
       "id": "P4-14",
-      "chapter": 11,
+      "chapter": 104,
       "text": "循环体中执行 continue，会发生什么？",
       "options": {
         "A": "立即退出循环",
@@ -2068,7 +2750,7 @@
     },
     {
       "id": "P4-15",
-      "chapter": 11,
+      "chapter": 104,
       "text": "辗转相除法通常用来求什么？",
       "options": {
         "A": "文件大小",
@@ -2083,7 +2765,7 @@
     },
     {
       "id": "P4-16",
-      "chapter": 11,
+      "chapter": 104,
       "text": "pass 语句最主要的作用是？",
       "options": {
         "A": "占位，不执行任何操作",
@@ -2098,7 +2780,7 @@
     },
     {
       "id": "P4-17",
-      "chapter": 11,
+      "chapter": 104,
       "text": "一个 for 循环内部再包含另一个 for 循环，称为？",
       "options": {
         "A": "格式化输出",
@@ -2113,7 +2795,7 @@
     },
     {
       "id": "P4-18",
-      "chapter": 11,
+      "chapter": 104,
       "text": "课件中的“孪生素数”是指什么？",
       "options": {
         "A": "两个完全相同的素数",
@@ -2128,7 +2810,7 @@
     },
     {
       "id": "P4-19",
-      "chapter": 11,
+      "chapter": 104,
       "text": "从 1、2、3、4 中选不重复数字组成三位数，判断数字互不相同的条件是？",
       "options": {
         "A": "i>j>k",
@@ -2143,7 +2825,7 @@
     },
     {
       "id": "P5-01",
-      "chapter": 12,
+      "chapter": 105,
       "text": "下列哪种操作属于课件介绍的序列通用操作？",
       "options": {
         "A": "安装操作系统",
@@ -2158,7 +2840,7 @@
     },
     {
       "id": "P5-02",
-      "chapter": 12,
+      "chapter": 105,
       "text": "对于 a=[8,6,4]，a[0] 的值是什么？",
       "options": {
         "A": "6",
@@ -2173,7 +2855,7 @@
     },
     {
       "id": "P5-03",
-      "chapter": 12,
+      "chapter": 105,
       "text": "对于 a=[8,6,4]，a[-1] 的值是什么？",
       "options": {
         "A": "8",
@@ -2188,7 +2870,7 @@
     },
     {
       "id": "P5-04",
-      "chapter": 12,
+      "chapter": 105,
       "text": "列表 a=[1,2,3,4]，a[1:3] 的结果是？",
       "options": {
         "A": "[2,3]",
@@ -2203,7 +2885,7 @@
     },
     {
       "id": "P5-05",
-      "chapter": 12,
+      "chapter": 105,
       "text": "切片 a[::-1] 的常见用途是？",
       "options": {
         "A": "只读取偶数",
@@ -2218,7 +2900,7 @@
     },
     {
       "id": "P5-06",
-      "chapter": 12,
+      "chapter": 105,
       "text": "运行 a=[1,2]; b=a[:] 后，下列哪项正确？",
       "options": {
         "A": "b 一定是元组",
@@ -2233,7 +2915,7 @@
     },
     {
       "id": "P5-07",
-      "chapter": 12,
+      "chapter": 105,
       "text": "表达式 [1,2]+[3] 的结果是？",
       "options": {
         "A": "[4,2]",
@@ -2248,7 +2930,7 @@
     },
     {
       "id": "P5-08",
-      "chapter": 12,
+      "chapter": 105,
       "text": "表达式 [7]*3 的结果是？",
       "options": {
         "A": "[21]",
@@ -2263,7 +2945,7 @@
     },
     {
       "id": "P5-09",
-      "chapter": 12,
+      "chapter": 105,
       "text": "表达式 (1,2,3)<(1,2,4) 的结果是？",
       "options": {
         "A": "报错",
@@ -2278,7 +2960,7 @@
     },
     {
       "id": "P5-10",
-      "chapter": 12,
+      "chapter": 105,
       "text": "表达式 5 in [3,5,8] 的结果是？",
       "options": {
         "A": "5",
@@ -2293,7 +2975,7 @@
     },
     {
       "id": "P5-11",
-      "chapter": 12,
+      "chapter": 105,
       "text": "max([2,9,4]) 的结果是？",
       "options": {
         "A": "3",
@@ -2308,7 +2990,7 @@
     },
     {
       "id": "P5-12",
-      "chapter": 12,
+      "chapter": 105,
       "text": "对列表 [\"a\",\"b\"] 使用 enumerate()，通常能同时得到什么？",
       "options": {
         "A": "两个随机数",
@@ -2323,7 +3005,7 @@
     },
     {
       "id": "P5-13",
-      "chapter": 12,
+      "chapter": 105,
       "text": "list(zip([1,2],[\"a\",\"b\",\"c\"])) 的结果是？",
       "options": {
         "A": "[(1,2),(\"a\",\"b\")]",
@@ -2338,7 +3020,7 @@
     },
     {
       "id": "P5-14",
-      "chapter": 12,
+      "chapter": 105,
       "text": "对于原列表 a=[3,1,2]，执行 b=sorted(a)，下列说法正确的是？",
       "options": {
         "A": "b 是排序后的新列表，a 不变",
@@ -2353,7 +3035,7 @@
     },
     {
       "id": "P5-15",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a,b,c=[4,5,6] 后，b 的值是？",
       "options": {
         "A": "6",
@@ -2368,7 +3050,7 @@
     },
     {
       "id": "P5-16",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a,*b,c=[1,2,3,4] 后，b 的值是？",
       "options": {
         "A": "2",
@@ -2383,7 +3065,7 @@
     },
     {
       "id": "P5-17",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[1,2,3]; a[1]=9 后，a 变为？",
       "options": {
         "A": "[9,2,3]",
@@ -2398,7 +3080,7 @@
     },
     {
       "id": "P5-18",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[1,2,3]; a[1:3]=[8,9] 后，a 变为？",
       "options": {
         "A": "[1,2,3,8,9]",
@@ -2413,7 +3095,7 @@
     },
     {
       "id": "P5-19",
-      "chapter": 12,
+      "chapter": 105,
       "text": "列表解析式 [x*x for x in range(3)] 的值是？",
       "options": {
         "A": "[1,4,9]",
@@ -2428,7 +3110,7 @@
     },
     {
       "id": "P5-20",
-      "chapter": 12,
+      "chapter": 105,
       "text": "列表解析式 [x for x in range(5) if x%2==0] 的值是？",
       "options": {
         "A": "[0,2,4]",
@@ -2443,7 +3125,7 @@
     },
     {
       "id": "P5-21",
-      "chapter": 12,
+      "chapter": 105,
       "text": "[1,2,2,3].count(2) 的结果是？",
       "options": {
         "A": "2",
@@ -2458,7 +3140,7 @@
     },
     {
       "id": "P5-22",
-      "chapter": 12,
+      "chapter": 105,
       "text": "[4,5,4].index(4) 的结果是？",
       "options": {
         "A": "4",
@@ -2473,7 +3155,7 @@
     },
     {
       "id": "P5-23",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[1,2]; a.append([3,4]) 后，a 是？",
       "options": {
         "A": "[1,2,[3,4]]",
@@ -2488,7 +3170,7 @@
     },
     {
       "id": "P5-24",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[1,2]; a.extend([3,4]) 后，a 是？",
       "options": {
         "A": "[3,4]",
@@ -2503,7 +3185,7 @@
     },
     {
       "id": "P5-25",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[10,20,30]; a.pop() 后，返回的值是什么？",
       "options": {
         "A": "10",
@@ -2518,7 +3200,7 @@
     },
     {
       "id": "P5-26",
-      "chapter": 12,
+      "chapter": 105,
       "text": "执行 a=[1,2,1]; a.remove(1) 后，a 是？",
       "options": {
         "A": "[1,2,1]",
@@ -2533,7 +3215,7 @@
     },
     {
       "id": "P5-27",
-      "chapter": 12,
+      "chapter": 105,
       "text": "冒泡排序中，每轮比较的主要对象是什么？",
       "options": {
         "A": "第一个与最后一个元素",
@@ -2548,7 +3230,7 @@
     },
     {
       "id": "P5-28",
-      "chapter": 12,
+      "chapter": 105,
       "text": "选择排序的一个基本思路是？",
       "options": {
         "A": "每轮选择剩余元素的最小值放到前面",
@@ -2563,7 +3245,7 @@
     },
     {
       "id": "P5-29",
-      "chapter": 12,
+      "chapter": 105,
       "text": "使用二分查找前，课件强调数据应具有什么条件？",
       "options": {
         "A": "必须是字符串",
@@ -2578,7 +3260,7 @@
     },
     {
       "id": "P5-30",
-      "chapter": 12,
+      "chapter": 105,
       "text": "要表示一个二维矩阵，Python 中可以采用哪种数据结构？",
       "options": {
         "A": "只有一个整数",
@@ -2593,7 +3275,7 @@
     },
     {
       "id": "P5-31",
-      "chapter": 12,
+      "chapter": 105,
       "text": "计算两个矩阵的乘积时，课件示例主要使用几层循环？",
       "options": {
         "A": "两层",

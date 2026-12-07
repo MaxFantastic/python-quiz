@@ -1,5 +1,5 @@
-const APP_VERSION = '7.0.5';
-const BUILD_ID = '2026-11-13.9';
+const APP_VERSION = '7.1.0';
+const BUILD_ID = '2026-12-08.1';
 const DATA_URL = './questions.json';
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/MaxFantastic/python-quiz/main';
 const STORAGE_KEY = 'pythonQuizIphone.v1'; // 永远保持不变：继承旧版本地学习记录
@@ -35,8 +35,8 @@ function renderHome(){
   const s=statsSummary();
   $('statAnswered').textContent=s.total;$('statCorrect').textContent=s.correct;$('statAccuracy').textContent=s.accuracy===null?'—':s.accuracy+'%';
   $('wrongCount').textContent=state.wrong.filter(id=>!!getQ(id)).length;
-  const sourceCount=questions.filter(q=>q.chapter<=6).length;
-  const slideCount=questions.length-sourceCount;
+  const slideCount=questions.filter(q=>q.chapter>=100||!!q.source).length;
+  const sourceCount=questions.length-slideCount;
   $('heroCount').textContent=questions.length;
   $('heroSummary').textContent=`课堂习题 ${sourceCount} 道 + 课件精选 ${slideCount} 道`;
   $('allModeCount').textContent=`${questions.length} 道题随机练习`;
@@ -49,12 +49,12 @@ function renderChapterLists(){
   $('chapterList').innerHTML='';$('lectureList').innerHTML='';
   let exerciseN=0,lectureN=0;
   Object.entries(chapters).forEach(([num,name])=>{
-    const n=Number(num),isLecture=n>=7,qs=questions.filter(q=>q.chapter===n);
+    const n=Number(num),isLecture=n>=100,lectureNo=n-100,qs=questions.filter(q=>q.chapter===n);
     if(!qs.length)return;
     const done=qs.filter(q=>state.stats[q.id]?.attempts).length;
-    const label=isLecture?`课件第 ${n-7} 讲`:`习题 ${num}`;
+    const label=isLecture?`课件第 ${lectureNo} 讲`:`习题 ${num}`;
     const b=document.createElement('button');b.className='chapter-item';b.type='button';
-    b.innerHTML=`<span class="chapter-index">${isLecture?'P'+(n-7):String(num).padStart(2,'0')}</span><span class="chapter-copy"><span class="chapter-name">${escapeHTML(name)}</span><span class="chapter-sub">${label} · 已练 ${done}/${qs.length}</span></span><span class="chapter-count">${qs.length} 题</span><span class="chapter-arrow">›</span>`;
+    b.innerHTML=`<span class="chapter-index">${isLecture?'P'+lectureNo:String(num).padStart(2,'0')}</span><span class="chapter-copy"><span class="chapter-name">${escapeHTML(name)}</span><span class="chapter-sub">${label} · 已练 ${done}/${qs.length}</span></span><span class="chapter-count">${qs.length} 题</span><span class="chapter-arrow">›</span>`;
     b.addEventListener('click',()=>startSession(qs.map(q=>q.id),isLecture?name:`习题 ${num} · ${name}`));
     $(isLecture?'lectureList':'chapterList').appendChild(b);
     if(isLecture)lectureN++;else exerciseN++;
@@ -77,7 +77,7 @@ function renderQuestion(){
   const q=currentQ();if(!q){finishSession();return;}
   const n=session.index+1,total=session.ids.length,pct=Math.round((n-1)/total*100);
   $('progressText').textContent=`第 ${n} / ${total} 题`;$('progressPercent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
-  $('quizModeLabel').textContent=session.title;$('questionChapter').textContent=q.source?`课件 · 第${q.chapter-7}讲`:`习题 ${q.chapter}`;
+  $('quizModeLabel').textContent=session.title;$('questionChapter').textContent=q.source?`课件 · 第${q.chapter>=100?q.chapter-100:q.chapter-7}讲`:`习题 ${q.chapter}`;
   $('questionNumber').textContent=`QUESTION ${String(n).padStart(2,'0')}`;$('questionText').textContent=q.text;
   const list=$('optionsList');list.innerHTML='';$('feedback').className='feedback hidden';$('feedback').textContent='';
   letters.forEach(letter=>{if(!(letter in q.options))return;const b=document.createElement('button');b.className='option-button';b.type='button';b.innerHTML=`<span class="option-letter">${letter}</span><span class="option-content">${escapeHTML(q.options[letter])}</span>`;b.addEventListener('click',()=>chooseAnswer(letter));list.appendChild(b);});
@@ -285,6 +285,8 @@ function setupPullToRefresh(){
   const indicator=$('pullIndicator');let startY=0,delta=0,tracking=false,refreshing=false;
   document.addEventListener('touchstart',event=>{
     if(event.touches.length!==1||refreshing)return;
+    const scroller=event.target?.closest?.('.chapter-list,.options-list,.question-text,.feedback');
+    if(scroller&&scroller.scrollTop>0)return;
     const y=event.touches[0].clientY;
     if(y>165)return;
     startY=y;delta=0;tracking=true;

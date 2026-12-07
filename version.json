@@ -1,8 +1,8 @@
 {
-  "version": "7.0.5",
-  "build": "2026-11-13.9",
-  "questionCount": 186,
-  "updatedAt": "2026-11-13",
+  "version": "7.1.0",
+  "build": "2026-12-08.1",
+  "questionCount": 242,
+  "updatedAt": "2026-12-08",
   "repository": "https://github.com/MaxFantastic/python-quiz",
-  "notes": "撤销 V7.0.4 超出 WebView 视口的负 bottom 扩展；独立 App 使用视口内固定 Dock + 根背景安全区补色；首页/我的页面改为纵向 space-between 分布，避免内容集中在中部。"
+  "notes": "同步本地《习题 7》至《习题 13》共 56 道选择题，课堂习题扩展至 13 章 126 题（总题库 242 题）；调整课件章节编号避免冲突，并为章节列表增加纵向滚动以适配 iPhone 竖屏；保留全部旧题 ID 与本地学习记录。"
 }

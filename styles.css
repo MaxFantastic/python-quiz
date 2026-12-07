@@ -189,3 +189,11 @@ html[data-display-mode="standalone"] .app-shell[data-screen="resultView"]{
   html[data-display-mode="standalone"] .app-shell{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px) + 8px) !important;}
   html[data-display-mode="standalone"] .bottom-tabs{height:calc(52px + env(safe-area-inset-bottom,0px)) !important;min-height:calc(52px + env(safe-area-inset-bottom,0px)) !important;}
 }
+
+/* V7.1.0: allow vertical scrolling in chapter lists now that exercises span 13 chapters. */
+.chapter-list{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:1px 2px 6px 0;
+}
