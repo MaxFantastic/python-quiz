@@ -1,8 +1,8 @@
 {
-  "version": "7.2.0",
-  "build": "2026-12-08.2",
+  "version": "7.2.1",
+  "build": "2026-12-08.3",
   "questionCount": 242,
   "updatedAt": "2026-12-08",
   "repository": "https://github.com/MaxFantastic/python-quiz",
-  "notes": "全面优化界面布局与答题交互：合并精简顶部栏并在答题页自动隐藏；题目与选项统一平滑滚动并为代码块提供深色等宽高亮块；新增顺序/随机切换、上一题回看、无弹窗自动保存返回及 PC 端键盘快捷键；保留全部 242 题与本地学习记录。"
+  "notes": "修复 iPhone 主屏幕独立 App 视口上移 62px（底栏悬空）与顶部灵动岛/液态玻璃模糊遮挡问题：standalone 模式强制 100vh 贴合物理屏幕、顶部增加 safe-area 液态玻璃隔离缓冲带、更新 manifest 主题色；保留全部 242 题与本地学习记录。"
 }

@@ -1,5 +1,5 @@
-const APP_VERSION = '7.2.0';
-const BUILD_ID = '2026-12-08.2';
+const APP_VERSION = '7.2.1';
+const BUILD_ID = '2026-12-08.3';
 const DATA_URL = './questions.json';
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/MaxFantastic/python-quiz/main';
 const STORAGE_KEY = 'pythonQuizIphone.v1'; // 永远保持不变：继承旧版本地学习记录

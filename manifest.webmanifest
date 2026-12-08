@@ -1,11 +1,11 @@
 {
-  "name": "Python 选择题训练 V7.0.4",
+  "name": "Python 选择题训练",
   "short_name": "Python刷题",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f5f8",
-  "theme_color": "#101827",
+  "theme_color": "#f3f5f8",
   "lang": "zh-CN",
   "icons": [
     {
@@ -19,5 +19,5 @@
       "type": "image/png"
     }
   ],
-  "description": "iOS 独立 App 全屏安全区域延伸修复；保留本地学习记录。"
+  "description": "Python 程序设计 242 题刷题 PWA，适配 iPhone 主屏幕安全区与桌面端；保留本地学习记录。"
 }
