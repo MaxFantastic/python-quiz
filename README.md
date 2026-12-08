@@ -5,13 +5,13 @@
 # Python 选择题训练
 
 **专为 iPhone 主屏幕独立 App（PWA）与 PC 浏览器设计的 Python 程序设计刷题应用**  
-242 道精选习题与课件专项 · 逐题原课件页码解析 · 升级保留本地学习记录
+242 道精选习题与课件专项 · 242/242 全库逐题解析 · 升级保留本地学习记录
 
 <p>
   <a href="https://maxfantastic.github.io/python-quiz/">
     <img src="https://img.shields.io/badge/立即在线刷题-GitHub%20Pages-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="在线刷题" />
   </a>
-  <img src="https://img.shields.io/badge/Version-v7.2.1-101827?style=for-the-badge" alt="Version v7.2.1" />
+  <img src="https://img.shields.io/badge/Version-v7.3.0-101827?style=for-the-badge" alt="Version v7.3.0" />
   <img src="https://img.shields.io/badge/Questions-242%20Items-ffd43b?style=for-the-badge" alt="242 Questions" />
   <img src="https://img.shields.io/badge/iOS%20PWA-Safe--Area%20Tuned-0f172a?style=for-the-badge&logo=apple&logoColor=white" alt="iOS PWA Tuned" />
 </p>
@@ -35,7 +35,7 @@
 
 | 分类 | 章节 / 专题 | 题量 | 说明 |
 | :--- | :--- | :---: | :--- |
-| **原始习题** | 《习题 1》至《习题 13》 | **126 题** | 完整保留原题 ID，新增第 7–13 章（字典与集合、函数与模块、面向对象、文件、异常、图形绘制、GUI） |
+| **原始习题** | 《习题 1》至《习题 13》 | **126 题** | 完整保留原题 ID，覆盖第 1–13 章并实现逐题解析与代码推导全覆盖 |
 | **第 0 讲** | 绪论 | **12 题** | 附标准单选答案、解析与原课件页码 |
 | **第 1 讲** | 基础知识 | **24 题** | 附标准单选答案、解析与原课件页码 |
 | **第 2 讲** | 算法和顺序结构 | **14 题** | 附标准单选答案、解析与原课件页码 |
@@ -50,8 +50,8 @@
 
 - **原汁原味的移动端单页体验**：针对 iPhone Safari 与独立主屏幕 PWA 深度调优（`viewport-fit=cover`、视口内固定底部 Dock 导航、安全区域背景补色与纵向 `space-between` 分布），兼顾单手操作与视觉平衡。
 - **不丢失记录的无感升级**：持续沿用 `pythonQuizIphone.v1` 本地 `localStorage` 存储键，版本与题库扩容后自动保留历史错题本与累计统计。
-- **下拉检查更新与离线可用**：集成 `sw.js` 离线缓存与版本感知（当前 `V7.2.1` / build `2026-12-08.3`），支持界面下拉刷新与手动检测题库更新。
-- **逐题解析与原课件页码**：116 道课件精选新题均提供清晰答案解析与对应课件页码定位，方便考前快速溯源复习。
+- **下拉检查更新与离线可用**：集成 `sw.js` 离线缓存与版本感知（当前 `V7.3.0` / build `2026-12-08.4`），支持界面下拉刷新与手动检测题库更新。
+- **全库 242 题逐题解析**：126 道课堂习题与 116 道课件精选均提供清晰答案解析（含代码逐步推导与易错点提示），课件新题另附原课件页码定位。
 
 ---
 
@@ -78,7 +78,7 @@ python -m http.server 8000
 随后访问 `http://127.0.0.1:8000/`。
 
 <details>
-<summary>点击展开：V2 至 V7.2.1 移动端适配与版本演进记录</summary>
+<summary>点击展开：V2 至 V7.3.0 移动端适配与版本演进记录</summary>
 
 项目经历了针对 iPhone 独立 App 视口与安全区的连续精细打磨，仓库内完整保留了各阶段技术变更说明：
 
