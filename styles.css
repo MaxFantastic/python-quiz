@@ -5,12 +5,12 @@
   --surface: #ffffff;
   --ink: #0f172a;
   --ink-soft: #334155;
-  --muted: #64748b;
-  --muted-light: #94a3b8;
+  --muted: #475569;
+  --muted-light: #526074;
   --line: #e2e8f0;
   --blue: #2563eb;
   --blue-soft: #eff6ff;
-  --green: #059669;
+  --green: #047857;
   --green-soft: #ecfdf5;
   --red: #dc2626;
   --red-soft: #fef2f2;
@@ -60,7 +60,7 @@ button {
   height: var(--app-viewport-height, 100dvh);
   min-height: 0;
   margin: 0 auto;
-  padding: max(8px, var(--safe-top)) 16px max(10px, var(--safe-bottom));
+  padding: max(8px, var(--safe-top)) max(16px, env(safe-area-inset-right, 0px)) max(10px, var(--safe-bottom)) max(16px, env(safe-area-inset-left, 0px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -163,8 +163,8 @@ html[data-display-mode="browser"] .app-shell {
 }
 
 .icon-button {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
@@ -228,7 +228,7 @@ html[data-display-mode="browser"] .app-shell {
 
 .eyebrow,
 .section-kicker {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1.2px;
   font-weight: 800;
   color: #93c5fd;
@@ -275,7 +275,7 @@ html[data-display-mode="browser"] .app-shell {
 
 .hero-count span {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: #bfdbfe;
   margin-top: 2px;
 }
@@ -862,7 +862,9 @@ html[data-display-mode="browser"] .app-shell {
   color: var(--ink-soft);
   font-size: 15px;
   font-weight: 700;
-  padding: 6px 6px 6px 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px 6px 0;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -1329,6 +1331,7 @@ html[data-display-mode="browser"] .app-shell {
   background: transparent;
   color: var(--muted-light);
   border-radius: 13px;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1430,13 +1433,17 @@ html[data-display-mode="browser"] .app-shell {
 }
 
 .close-modal {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   border-radius: 50%;
   background: #f1f5f9;
   color: var(--muted);
-  font-size: 20px;
+  font-size: 22px;
+  display: inline-grid;
+  place-items: center;
 }
 
 .guide-compact {
@@ -1495,6 +1502,8 @@ html[data-display-mode="standalone"] .app-shell {
   max-height: none !important;
   padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
   padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px) + 8px) !important;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(16px, env(safe-area-inset-right, 0px)) !important;
   overflow: hidden !important;
   background: var(--bg) !important;
 }
@@ -1522,7 +1531,7 @@ html[data-display-mode="standalone"] .bottom-tabs {
   min-height: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
   flex: 0 0 auto !important;
   margin: 0 auto !important;
-  padding: 4px 16px calc(env(safe-area-inset-bottom, 0px) + 4px) !important;
+  padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 4px) max(16px, env(safe-area-inset-left, 0px)) !important;
   border: 0 !important;
   border-top: 1px solid var(--line) !important;
   border-radius: 18px 18px 0 0 !important;
@@ -1532,7 +1541,7 @@ html[data-display-mode="standalone"] .bottom-tabs {
 }
 
 html[data-display-mode="standalone"] .bottom-tabs .tab-button {
-  min-height: 0;
+  min-height: 44px;
 }
 
 html[data-display-mode="standalone"] .app-shell[data-screen="quizView"],
@@ -1612,5 +1621,50 @@ html[data-display-mode="standalone"] .app-shell[data-screen="resultView"] {
   .modal-sheet {
     border-radius: 20px;
     padding-bottom: 22px;
+  }
+}
+
+/* Apple HIG Accessibility & Input Zoom Prevention */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink: #020617;
+    --ink-soft: #0f172a;
+    --muted: #334155;
+    --muted-light: #334155;
+    --line: #94a3b8;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-width: 3px;
   }
 }
